@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-27T03:32:21+09:00",
+  "updated": "2026-11-30T02:39:36+09:00",
   "source": "sewang-monitor API nationwide 14d auto-detect",
-  "total": 11616,
+  "total": 11618,
   "compact_lookup": [
     "고래가참치&초밥마켓",
     "겐텐",
@@ -11619,7 +11619,8 @@
     },
     {
       "name": "향리원 마라탕",
-      "stores": 34
+      "stores": 35,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "해남짬뽕",
@@ -11958,8 +11959,8 @@
     },
     {
       "name": "삼형제김밥",
-      "stores": 30,
-      "last_updated": "2026-11-27"
+      "stores": 31,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "삼춘김밥",
@@ -12086,8 +12087,8 @@
     },
     {
       "name": "미카도스시",
-      "stores": 83,
-      "last_updated": "2026-11-27"
+      "stores": 85,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "미스타교자",
@@ -12129,8 +12130,8 @@
     },
     {
       "name": "스텔라떡볶이",
-      "stores": 104,
-      "last_updated": "2026-11-10"
+      "stores": 105,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "치맥각",
@@ -12179,8 +12180,8 @@
     },
     {
       "name": "롯데리아",
-      "stores": 1196,
-      "last_updated": "2026-11-27"
+      "stores": 1197,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "니꾸킹버거(NIKUKING BURGER)",
@@ -12196,8 +12197,8 @@
     },
     {
       "name": "KFC(케이에프씨)",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "향연",
@@ -12340,13 +12341,13 @@
     },
     {
       "name": "맘스터치 피자앤치킨",
-      "stores": 46,
-      "last_updated": "2026-11-27"
+      "stores": 47,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "맘스터치",
-      "stores": 1425,
-      "last_updated": "2026-11-27"
+      "stores": 1426,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "코만도",
@@ -12378,8 +12379,8 @@
     },
     {
       "name": "치킨신드롬",
-      "stores": 184,
-      "last_updated": "2026-11-27"
+      "stores": 185,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "치킨슈퍼",
@@ -12439,8 +12440,8 @@
     },
     {
       "name": "오사카데스",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "영카츠",
@@ -12514,8 +12515,8 @@
     },
     {
       "name": "푸라닭",
-      "stores": 11,
-      "last_updated": "2026-11-27"
+      "stores": 15,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "트리플치킨",
@@ -12535,8 +12536,8 @@
     },
     {
       "name": "인생아구찜",
-      "stores": 127,
-      "last_updated": "2026-11-27"
+      "stores": 129,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "인생숯불구이",
@@ -12612,8 +12613,8 @@
     },
     {
       "name": "청년다방",
-      "stores": 407,
-      "last_updated": "2026-11-10"
+      "stores": 408,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "천서방김밥",
@@ -12786,7 +12787,8 @@
     },
     {
       "name": "외계인피자",
-      "stores": 0
+      "stores": 1,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "올데이피자서비스(ALL DAY PIZZA SERVICE)",
@@ -12830,8 +12832,8 @@
     },
     {
       "name": "프랭크버거",
-      "stores": 594,
-      "last_updated": "2026-11-04"
+      "stores": 595,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "토스트까페이순신",
@@ -12912,8 +12914,8 @@
     },
     {
       "name": "BBQ",
-      "stores": 2245,
-      "last_updated": "2026-11-27"
+      "stores": 2246,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "87닭강정",
@@ -13062,8 +13064,8 @@
     },
     {
       "name": "구도로통닭",
-      "stores": 99,
-      "last_updated": "2026-11-27"
+      "stores": 100,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "공만치킨",
@@ -13590,8 +13592,8 @@
     },
     {
       "name": "이디야커피",
-      "stores": 2821,
-      "last_updated": "2026-11-27"
+      "stores": 2824,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "술렘주의",
@@ -13834,8 +13836,8 @@
     },
     {
       "name": "카페인중독",
-      "stores": 186,
-      "last_updated": "2026-11-27"
+      "stores": 189,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "카페온나",
@@ -14335,12 +14337,13 @@
     },
     {
       "name": "더카페",
-      "stores": 160,
-      "last_updated": "2026-11-27"
+      "stores": 161,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "퍼스커피",
-      "stores": 0
+      "stores": 2,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "패스트카페",
@@ -14368,13 +14371,13 @@
     },
     {
       "name": "투썸플레이스",
-      "stores": 1521,
-      "last_updated": "2026-11-27"
+      "stores": 1523,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "더치앤빈",
-      "stores": 90,
-      "last_updated": "2026-11-27"
+      "stores": 91,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "더리치스카페",
@@ -14434,8 +14437,8 @@
     },
     {
       "name": "쉐프의부대찌개",
-      "stores": 1,
-      "last_updated": "2026-11-27"
+      "stores": 2,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "수미표한끼",
@@ -14491,8 +14494,8 @@
     },
     {
       "name": "싸움의고수",
-      "stores": 102,
-      "last_updated": "2026-11-27"
+      "stores": 103,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "싱싱탕후루",
@@ -14583,7 +14586,8 @@
     },
     {
       "name": "강남참치정육점",
-      "stores": 2
+      "stores": 3,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "WITCH COFFEE &amp; Witch&#39;s Stick",
@@ -14636,13 +14640,13 @@
     },
     {
       "name": "할리스",
-      "stores": 9,
-      "last_updated": "2026-11-27"
+      "stores": 11,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "하이오커피",
-      "stores": 256,
-      "last_updated": "2026-11-27"
+      "stores": 257,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "필메이트",
@@ -14746,8 +14750,8 @@
     },
     {
       "name": "메가엠지씨커피(MEGA MGC COFFEE)",
-      "stores": 2793,
-      "last_updated": "2026-11-27"
+      "stores": 2800,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "맛있는커피",
@@ -14831,8 +14835,8 @@
     },
     {
       "name": "달다곰이",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "닥터세이지(Dr.SAGY)",
@@ -14852,8 +14856,8 @@
     },
     {
       "name": "공차",
-      "stores": 855,
-      "last_updated": "2026-11-27"
+      "stores": 857,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "고망고",
@@ -14896,8 +14900,8 @@
     },
     {
       "name": "바나프레소",
-      "stores": 29,
-      "last_updated": "2026-11-27"
+      "stores": 30,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "피피노피자",
@@ -15018,8 +15022,8 @@
     },
     {
       "name": "사과당",
-      "stores": 18,
-      "last_updated": "2026-11-27"
+      "stores": 20,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "빈스트커피",
@@ -15196,8 +15200,8 @@
     },
     {
       "name": "동양솥밥",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "찜닭, 삼겹, 떡볶이파는집",
@@ -15225,8 +15229,8 @@
     },
     {
       "name": "족발상회",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 8,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "조선파스타",
@@ -15795,8 +15799,8 @@
     },
     {
       "name": "코지하우스",
-      "stores": 40,
-      "last_updated": "2026-11-27"
+      "stores": 41,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "카츠헤세드",
@@ -15901,8 +15905,8 @@
     },
     {
       "name": "눈을담다",
-      "stores": 7,
-      "last_updated": "2026-11-27"
+      "stores": 8,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "과일담은 요거트 맛집 요맛",
@@ -16046,7 +16050,8 @@
     },
     {
       "name": "프레퍼스다이어트푸드",
-      "stores": 15
+      "stores": 16,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "포트붕어빵카페",
@@ -16283,8 +16288,8 @@
     },
     {
       "name": "이마트24(emart24)",
-      "stores": 6444,
-      "last_updated": "2026-11-27"
+      "stores": 6459,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "이마트24 스마트(emart24 SMART)",
@@ -16296,8 +16301,8 @@
     },
     {
       "name": "씨유(CU)",
-      "stores": 17908,
-      "last_updated": "2026-11-27"
+      "stores": 17956,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "미니스톱",
@@ -16305,8 +16310,8 @@
     },
     {
       "name": "노모어피자",
-      "stores": 103,
-      "last_updated": "2026-11-27"
+      "stores": 104,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "냠냠피자",
@@ -16331,7 +16336,8 @@
     },
     {
       "name": "훌랄라",
-      "stores": 270
+      "stores": 271,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "화락바베큐치킨",
@@ -17425,8 +17431,8 @@
     },
     {
       "name": "큰맘할매순대국",
-      "stores": 402,
-      "last_updated": "2026-11-27"
+      "stores": 403,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "콩밭뜰",
@@ -17986,8 +17992,8 @@
     },
     {
       "name": "담가 화로구이",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "닭발굽는청년",
@@ -17999,8 +18005,8 @@
     },
     {
       "name": "달빛에 구운 고등어",
-      "stores": 14,
-      "last_updated": "2026-11-27"
+      "stores": 15,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "달마설렁탕숯불갈비",
@@ -18040,8 +18046,8 @@
     },
     {
       "name": "배고픈덮밥이",
-      "stores": 88,
-      "last_updated": "2026-11-27"
+      "stores": 89,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "밥풀떼기",
@@ -18197,8 +18203,8 @@
     },
     {
       "name": "더바른정국밥",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "더가우",
@@ -18484,8 +18490,8 @@
     },
     {
       "name": "열정국밥",
-      "stores": 246,
-      "last_updated": "2026-11-27"
+      "stores": 247,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "열광회관",
@@ -18549,8 +18555,8 @@
     },
     {
       "name": "돼지게티",
-      "stores": 177,
-      "last_updated": "2026-11-27"
+      "stores": 179,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "돼왕국밥",
@@ -18706,8 +18712,8 @@
     },
     {
       "name": "두번먹는명인김치찜",
-      "stores": 35,
-      "last_updated": "2026-11-27"
+      "stores": 36,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "두물머리양평해장국",
@@ -18777,8 +18783,8 @@
     },
     {
       "name": "옥된장",
-      "stores": 5,
-      "last_updated": "2026-11-27"
+      "stores": 6,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "오잘전맥집",
@@ -18871,8 +18877,8 @@
     },
     {
       "name": "샤브올데이",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "샤브보트",
@@ -19342,8 +19348,8 @@
     },
     {
       "name": "장터왕족발",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "장독계",
@@ -19664,8 +19670,8 @@
     },
     {
       "name": "멕시카나",
-      "stores": 883,
-      "last_updated": "2026-11-27"
+      "stores": 885,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "매드후라이치킨",
@@ -19823,8 +19829,8 @@
     },
     {
       "name": "보드람 치킨",
-      "stores": 5,
-      "last_updated": "2026-11-27"
+      "stores": 6,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "베이직프라이드치킨",
@@ -20034,8 +20040,8 @@
     },
     {
       "name": "피탕김탕",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "포차킹",
@@ -20051,8 +20057,8 @@
     },
     {
       "name": "춘리마라탕",
-      "stores": 187,
-      "last_updated": "2026-11-27"
+      "stores": 188,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "천재짬뽕",
@@ -20068,8 +20074,8 @@
     },
     {
       "name": "와이스타브 다이어트",
-      "stores": 1,
-      "last_updated": "2026-11-27"
+      "stores": 2,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "와리니",
@@ -20113,8 +20119,8 @@
     },
     {
       "name": "양계장집아들",
-      "stores": 44,
-      "last_updated": "2026-11-27"
+      "stores": 45,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "아이갓마이사운드치킨",
@@ -20417,7 +20423,8 @@
     },
     {
       "name": "동남집",
-      "stores": 10
+      "stores": 11,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "동그라미식당",
@@ -20862,8 +20869,8 @@
     },
     {
       "name": "세친구곱창",
-      "stores": 13,
-      "last_updated": "2026-11-27"
+      "stores": 14,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "세종화백집",
@@ -21212,8 +21219,8 @@
     },
     {
       "name": "백소정",
-      "stores": 3,
-      "last_updated": "2026-11-26"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "백년카츠",
@@ -21298,8 +21305,8 @@
     },
     {
       "name": "동네술집",
-      "stores": 5,
-      "last_updated": "2026-11-27"
+      "stores": 6,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "동네아저씨순대국",
@@ -21311,8 +21318,8 @@
     },
     {
       "name": "동동국밥",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "동동칼국수",
@@ -21497,8 +21504,8 @@
     },
     {
       "name": "소표국수",
-      "stores": 12,
-      "last_updated": "2026-11-27"
+      "stores": 13,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "바다생협",
@@ -21652,7 +21659,8 @@
     },
     {
       "name": "불막열삼",
-      "stores": 127
+      "stores": 129,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "불났쭈",
@@ -21684,8 +21692,8 @@
     },
     {
       "name": "부막숯불닭갈비",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "부산갈매기",
@@ -21899,8 +21907,8 @@
     },
     {
       "name": "두찜",
-      "stores": 607,
-      "last_updated": "2026-11-27"
+      "stores": 611,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "두코",
@@ -22151,8 +22159,8 @@
     },
     {
       "name": "치미치미",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "철판목장",
@@ -22238,8 +22246,8 @@
     },
     {
       "name": "뼈앓이감자탕",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "뼈대집",
@@ -22375,8 +22383,8 @@
     },
     {
       "name": "식사하세요",
-      "stores": 2,
-      "last_updated": "2026-11-27"
+      "stores": 3,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "식객단골집",
@@ -22444,8 +22452,8 @@
     },
     {
       "name": "30년 불멸의 닭발",
-      "stores": 34,
-      "last_updated": "2026-11-27"
+      "stores": 35,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "300도씨 해물갈비",
@@ -22638,8 +22646,8 @@
     },
     {
       "name": "옷살",
-      "stores": 6,
-      "last_updated": "2026-11-10"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "월국시",
@@ -23093,8 +23101,8 @@
     },
     {
       "name": "육식사관학교",
-      "stores": 6,
-      "last_updated": "2026-11-10"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "육식청년",
@@ -23206,8 +23214,8 @@
     },
     {
       "name": "삼동소바",
-      "stores": 46,
-      "last_updated": "2026-11-27"
+      "stores": 47,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "삼미당",
@@ -23227,8 +23235,8 @@
     },
     {
       "name": "상무초밥",
-      "stores": 56,
-      "last_updated": "2026-11-10"
+      "stores": 57,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "샵샵",
@@ -23368,7 +23376,8 @@
     },
     {
       "name": "가마솥순대국밥",
-      "stores": 36
+      "stores": 37,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "가마솥 대왕갈비탕&냉면",
@@ -23480,8 +23489,8 @@
     },
     {
       "name": "가장맛있는족발",
-      "stores": 399,
-      "last_updated": "2026-11-27"
+      "stores": 400,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "가인채",
@@ -23865,8 +23874,8 @@
     },
     {
       "name": "맛똥삼",
-      "stores": 7,
-      "last_updated": "2026-11-27"
+      "stores": 9,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "맛닭을 품은 찜닭",
@@ -23971,7 +23980,8 @@
     },
     {
       "name": "명백집",
-      "stores": 3
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "명랑축산",
@@ -24291,8 +24301,8 @@
     },
     {
       "name": "샐러디아",
-      "stores": 78,
-      "last_updated": "2026-11-27"
+      "stores": 79,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "샌딜리버블",
@@ -24407,8 +24417,8 @@
     },
     {
       "name": "브런치빈",
-      "stores": 56,
-      "last_updated": "2026-11-27"
+      "stores": 57,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "브런치앤디너테라비",
@@ -24873,8 +24883,8 @@
     },
     {
       "name": "코다리덕장",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "코다리감동이되다",
@@ -25034,7 +25044,8 @@
     },
     {
       "name": "샹츠마라",
-      "stores": 24
+      "stores": 25,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "전주24시참편한39콩나물국밥",
@@ -25279,8 +25290,8 @@
     },
     {
       "name": "텍스멕스",
-      "stores": 9,
-      "last_updated": "2026-11-27"
+      "stores": 10,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "토마틸로",
@@ -25704,8 +25715,8 @@
     },
     {
       "name": "호랑이족발",
-      "stores": 15,
-      "last_updated": "2026-11-21"
+      "stores": 16,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "행진푸드",
@@ -25745,8 +25756,8 @@
     },
     {
       "name": "현대옥",
-      "stores": 159,
-      "last_updated": "2026-11-27"
+      "stores": 160,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "현방오백소갈비살",
@@ -26151,8 +26162,8 @@
     },
     {
       "name": "민영활어공장",
-      "stores": 21,
-      "last_updated": "2026-11-27"
+      "stores": 22,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "최고남 제육명가",
@@ -26265,7 +26276,8 @@
     },
     {
       "name": "랑월",
-      "stores": 0
+      "stores": 1,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "대백호짬뽕",
@@ -26550,8 +26562,8 @@
     },
     {
       "name": "청연",
-      "stores": 19,
-      "last_updated": "2026-11-27"
+      "stores": 20,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "일등초장집",
@@ -27594,8 +27606,8 @@
     },
     {
       "name": "젓가락질 잘해야만 밥을 먹나요",
-      "stores": 18,
-      "last_updated": "2026-11-27"
+      "stores": 19,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "정가대박집",
@@ -27724,8 +27736,8 @@
     },
     {
       "name": "명객양꼬치",
-      "stores": 12,
-      "last_updated": "2026-11-27"
+      "stores": 13,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "스폰티니",
@@ -27765,8 +27777,8 @@
     },
     {
       "name": "버텍스(VERTEX)",
-      "stores": 42,
-      "last_updated": "2026-11-27"
+      "stores": 43,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "고로버거",
@@ -28040,8 +28052,8 @@
     },
     {
       "name": "왓더버거",
-      "stores": 74,
-      "last_updated": "2026-11-27"
+      "stores": 77,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "올드맨필리샌드위치",
@@ -28191,13 +28203,13 @@
     },
     {
       "name": "구테로이테",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "국민우유집",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "그녀의 커피잔",
@@ -28205,8 +28217,8 @@
     },
     {
       "name": "그라츠커피랩(GRAZ COFFEE LAB)",
-      "stores": 26,
-      "last_updated": "2026-11-27"
+      "stores": 28,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "그레이핍플커피",
@@ -28566,8 +28578,8 @@
     },
     {
       "name": "오지버거",
-      "stores": 27,
-      "last_updated": "2026-11-27"
+      "stores": 28,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "키토니",
@@ -28702,13 +28714,13 @@
     },
     {
       "name": "사운즈커피(SOUNDS COFFEE)",
-      "stores": 5,
-      "last_updated": "2026-11-27"
+      "stores": 6,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "사운즈커피미니(SOUNDSCOFFEE mini)",
-      "stores": 5,
-      "last_updated": "2026-11-27"
+      "stores": 6,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "사이드커피(SIDE COFFEE)",
@@ -28856,8 +28868,8 @@
     },
     {
       "name": "컴포즈커피(COMPOSE COFFEE)",
-      "stores": 2411,
-      "last_updated": "2026-11-27"
+      "stores": 2417,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "케이엠엘리갤러리카페",
@@ -29029,8 +29041,8 @@
     },
     {
       "name": "플라잉드래곤",
-      "stores": 5,
-      "last_updated": "2026-11-27"
+      "stores": 6,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "첸사부의마라탕반",
@@ -29518,8 +29530,8 @@
     },
     {
       "name": "탕화쿵푸마라탕",
-      "stores": 435,
-      "last_updated": "2026-11-27"
+      "stores": 437,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "태향원",
@@ -29591,8 +29603,8 @@
     },
     {
       "name": "정직유부",
-      "stores": 171,
-      "last_updated": "2026-11-25"
+      "stores": 172,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "정진관의일품정",
@@ -29651,8 +29663,8 @@
     },
     {
       "name": "제육의 법칙",
-      "stores": 89,
-      "last_updated": "2026-11-10"
+      "stores": 90,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "제육의달인",
@@ -29797,8 +29809,8 @@
     },
     {
       "name": "심봉사도로케",
-      "stores": 51,
-      "last_updated": "2026-11-27"
+      "stores": 52,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "빵사부식빵공방",
@@ -29966,8 +29978,8 @@
     },
     {
       "name": "장호덕손만두",
-      "stores": 171,
-      "last_updated": "2026-11-21"
+      "stores": 172,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "저 세상 불닭 떡볶이",
@@ -30027,8 +30039,8 @@
     },
     {
       "name": "지지고(GGGO)",
-      "stores": 65,
-      "last_updated": "2026-11-27"
+      "stores": 66,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "지축김밥",
@@ -30175,8 +30187,8 @@
     },
     {
       "name": "훈스돈까스",
-      "stores": 8,
-      "last_updated": "2026-11-27"
+      "stores": 9,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "효자오리바베큐",
@@ -30296,8 +30308,8 @@
     },
     {
       "name": "떠기다방",
-      "stores": 8,
-      "last_updated": "2026-11-27"
+      "stores": 10,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "딜리커피(DILI COFFEE)",
@@ -30430,8 +30442,8 @@
     },
     {
       "name": "아마스빈",
-      "stores": 144,
-      "last_updated": "2026-11-27"
+      "stores": 145,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "효은옥",
@@ -30463,8 +30475,8 @@
     },
     {
       "name": "황금명태본가",
-      "stores": 7,
-      "last_updated": "2026-11-27"
+      "stores": 8,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "황금식당",
@@ -30768,8 +30780,8 @@
     },
     {
       "name": "더노벰버 라운지",
-      "stores": 11,
-      "last_updated": "2026-11-27"
+      "stores": 14,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "더드림커피",
@@ -31823,8 +31835,8 @@
     },
     {
       "name": "홍짜장",
-      "stores": 70,
-      "last_updated": "2026-11-27"
+      "stores": 71,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "홍춘마라",
@@ -32401,8 +32413,8 @@
     },
     {
       "name": "조박사 소머리국밥",
-      "stores": 4,
-      "last_updated": "2026-11-03"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "조방낙지",
@@ -32777,8 +32789,8 @@
     },
     {
       "name": "밥풀릭스",
-      "stores": 166,
-      "last_updated": "2026-11-27"
+      "stores": 167,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "황금 파스타",
@@ -32814,7 +32826,8 @@
     },
     {
       "name": "강남쌀국수",
-      "stores": 4
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "강사부마라탕",
@@ -32830,8 +32843,8 @@
     },
     {
       "name": "경성양꼬치",
-      "stores": 34,
-      "last_updated": "2026-11-27"
+      "stores": 35,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "고래한입피자",
@@ -33044,8 +33057,8 @@
     },
     {
       "name": "금수저",
-      "stores": 1,
-      "last_updated": "2026-11-27"
+      "stores": 2,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "금수저삼겹679",
@@ -33185,8 +33198,8 @@
     },
     {
       "name": "히든에이스(Hidden Ace)",
-      "stores": 10,
-      "last_updated": "2026-11-27"
+      "stores": 12,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "서영연어",
@@ -33495,8 +33508,8 @@
     },
     {
       "name": "아담만두",
-      "stores": 13,
-      "last_updated": "2026-11-27"
+      "stores": 14,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "아뜨뜨",
@@ -33838,8 +33851,8 @@
     },
     {
       "name": "자담치킨",
-      "stores": 695,
-      "last_updated": "2026-11-27"
+      "stores": 696,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "자미원",
@@ -34102,7 +34115,8 @@
     },
     {
       "name": "떡밀밀",
-      "stores": 6
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "대림국수",
@@ -34482,8 +34496,8 @@
     },
     {
       "name": "엉터리 무한대패",
-      "stores": 9,
-      "last_updated": "2026-11-27"
+      "stores": 11,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "엉터리 해장국",
@@ -34940,8 +34954,8 @@
     },
     {
       "name": "고칸",
-      "stores": 16,
-      "last_updated": "2026-11-27"
+      "stores": 17,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "대포조개전골",
@@ -34986,8 +35000,8 @@
     },
     {
       "name": "대감댁 왕뼈해장국",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "대건명가",
@@ -35480,8 +35494,8 @@
     },
     {
       "name": "더밥상",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "대한계",
@@ -35922,8 +35936,8 @@
     },
     {
       "name": "맛나분식",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "만평우동",
@@ -36055,8 +36069,8 @@
     },
     {
       "name": "사랑탕",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "사월에보리밥과쭈꾸미",
@@ -36318,8 +36332,8 @@
     },
     {
       "name": "금복주류",
-      "stores": 45,
-      "last_updated": "2026-11-27"
+      "stores": 46,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "기성포차",
@@ -36468,7 +36482,8 @@
     },
     {
       "name": "오리덕애",
-      "stores": 0
+      "stores": 1,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "오리본능",
@@ -36517,8 +36532,8 @@
     },
     {
       "name": "오븐에 빠진 막창",
-      "stores": 61,
-      "last_updated": "2026-11-27"
+      "stores": 62,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "오빠곱창",
@@ -36614,8 +36629,8 @@
     },
     {
       "name": "인생감자탕",
-      "stores": 20,
-      "last_updated": "2026-11-27"
+      "stores": 21,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "이희석 이가네 해장국",
@@ -36703,13 +36718,13 @@
     },
     {
       "name": "티엠티피자(TMT피자)",
-      "stores": 14,
-      "last_updated": "2026-11-27"
+      "stores": 15,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "투맨피자 (Two Man Pizza)",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "토핑업피자",
@@ -36721,8 +36736,8 @@
     },
     {
       "name": "탐나는피자",
-      "stores": 24,
-      "last_updated": "2026-11-27"
+      "stores": 26,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "킹스타피자",
@@ -37207,8 +37222,8 @@
     },
     {
       "name": "자연임실치즈피자",
-      "stores": 45,
-      "last_updated": "2026-11-27"
+      "stores": 46,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "잭슨피자",
@@ -37216,8 +37231,8 @@
     },
     {
       "name": "청년피자",
-      "stores": 348,
-      "last_updated": "2026-11-27"
+      "stores": 351,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "청년피자EXPRESS",
@@ -37242,8 +37257,8 @@
     },
     {
       "name": "둘둘치킨",
-      "stores": 89,
-      "last_updated": "2026-11-27"
+      "stores": 90,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "두리아",
@@ -37267,8 +37282,8 @@
     },
     {
       "name": "동근이숯불두마리치킨",
-      "stores": 175,
-      "last_updated": "2026-11-27"
+      "stores": 176,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "돌통",
@@ -37860,8 +37875,8 @@
     },
     {
       "name": "역전할머니맥주",
-      "stores": 926,
-      "last_updated": "2026-11-27"
+      "stores": 927,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "연남",
@@ -38395,8 +38410,8 @@
     },
     {
       "name": "매머드커피(Mammoth coffee)",
-      "stores": 49,
-      "last_updated": "2026-11-27"
+      "stores": 53,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "냉면입니다",
@@ -38731,8 +38746,8 @@
     },
     {
       "name": "배스킨라빈스",
-      "stores": 1706,
-      "last_updated": "2026-11-27"
+      "stores": 1708,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "브알라",
@@ -38752,8 +38767,8 @@
     },
     {
       "name": "설빙",
-      "stores": 587,
-      "last_updated": "2026-11-27"
+      "stores": 596,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "솔리드웍스아이스크림",
@@ -38813,8 +38828,8 @@
     },
     {
       "name": "노브랜드 버거(No Brand Burger)",
-      "stores": 184,
-      "last_updated": "2026-11-27"
+      "stores": 185,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "기프트버거",
@@ -38838,8 +38853,8 @@
     },
     {
       "name": "피자스쿨",
-      "stores": 634,
-      "last_updated": "2026-11-27"
+      "stores": 636,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "피자스웨그&옐로우캔",
@@ -39119,8 +39134,8 @@
     },
     {
       "name": "피나치공(피자나라치킨공주)",
-      "stores": 519,
-      "last_updated": "2026-11-27"
+      "stores": 520,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "피도락",
@@ -39227,8 +39242,8 @@
     },
     {
       "name": "해쉬커피",
-      "stores": 32,
-      "last_updated": "2026-11-27"
+      "stores": 34,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "항아리카노 FRIED COFFEE",
@@ -39260,8 +39275,8 @@
     },
     {
       "name": "호앙비엣",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "홍대쌀국수",
@@ -39664,8 +39679,8 @@
     },
     {
       "name": "푸르파파",
-      "stores": 2,
-      "last_updated": "2026-11-27"
+      "stores": 3,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "푸푸커피(fufu coffee)",
@@ -39725,8 +39740,8 @@
     },
     {
       "name": "핑퐁커피",
-      "stores": 14,
-      "last_updated": "2026-11-27"
+      "stores": 15,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "하삼동커피",
@@ -39784,8 +39799,8 @@
     },
     {
       "name": "맛닭꼬",
-      "stores": 132,
-      "last_updated": "2026-11-27"
+      "stores": 133,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "디디치킨(DD치킨)",
@@ -39793,8 +39808,8 @@
     },
     {
       "name": "땅땅치킨",
-      "stores": 230,
-      "last_updated": "2026-11-27"
+      "stores": 231,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "땡큐맘치킨",
@@ -39862,8 +39877,8 @@
     },
     {
       "name": "치킨플러스",
-      "stores": 290,
-      "last_updated": "2026-11-27"
+      "stores": 291,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "최동민양푼갈비",
@@ -40050,8 +40065,8 @@
     },
     {
       "name": "오백국수",
-      "stores": 41,
-      "last_updated": "2026-11-27"
+      "stores": 42,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "오별난멸치국수",
@@ -40858,8 +40873,8 @@
     },
     {
       "name": "벤티프레소",
-      "stores": 56,
-      "last_updated": "2026-11-27"
+      "stores": 57,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "벤베커(Ben Backer)",
@@ -41255,8 +41270,8 @@
     },
     {
       "name": "BB 커피",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "ALI★TOGO★STAR(알리투고스타)커피",
@@ -41328,8 +41343,8 @@
     },
     {
       "name": "32커피",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "3X-LARGE COFFEE",
@@ -41406,8 +41421,8 @@
     },
     {
       "name": "보스쭈꾸미",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "번양집",
@@ -41604,8 +41619,8 @@
     },
     {
       "name": "백억커피",
-      "stores": 116,
-      "last_updated": "2026-11-27"
+      "stores": 118,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "백제당",
@@ -41761,8 +41776,8 @@
     },
     {
       "name": "버거킹(Burger King)",
-      "stores": 164,
-      "last_updated": "2026-11-27"
+      "stores": 168,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "버거킴",
@@ -41794,8 +41809,8 @@
     },
     {
       "name": "맥도날드",
-      "stores": 82,
-      "last_updated": "2026-11-27"
+      "stores": 83,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "모스버거(MOSBURGER)",
@@ -42092,8 +42107,8 @@
     },
     {
       "name": "읍천리 382",
-      "stores": 176,
-      "last_updated": "2026-11-27"
+      "stores": 178,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "카페몬스터",
@@ -42324,7 +42339,8 @@
     },
     {
       "name": "카페 콘크리트",
-      "stores": 0
+      "stores": 1,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "카페051(cafe051)",
@@ -42763,8 +42779,8 @@
     },
     {
       "name": "병아리김밥",
-      "stores": 64,
-      "last_updated": "2026-11-27"
+      "stores": 65,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "병천황토방순대",
@@ -43133,8 +43149,8 @@
     },
     {
       "name": "요거트월드",
-      "stores": 102,
-      "last_updated": "2026-11-27"
+      "stores": 103,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "요고프로즌요거트(YOGO FROZEN YOGURT)",
@@ -43298,8 +43314,8 @@
     },
     {
       "name": "솥이랑 감자탕",
-      "stores": 2,
-      "last_updated": "2026-11-27"
+      "stores": 3,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "솥지 효자동 가마솥 김치찜&김치찌개",
@@ -43723,8 +43739,8 @@
     },
     {
       "name": "라쿤피자(LA COON PIZZA)",
-      "stores": 1,
-      "last_updated": "2026-11-27"
+      "stores": 2,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "기버스테이션",
@@ -43836,8 +43852,8 @@
     },
     {
       "name": "가마치통닭",
-      "stores": 737,
-      "last_updated": "2026-11-27"
+      "stores": 740,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "가마통",
@@ -43974,8 +43990,8 @@
     },
     {
       "name": "불닭발땡초동대문엽기떡볶이",
-      "stores": 600,
-      "last_updated": "2026-11-27"
+      "stores": 602,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "불닭발의신",
@@ -43995,8 +44011,8 @@
     },
     {
       "name": "브라운돈까스",
-      "stores": 70,
-      "last_updated": "2026-11-27"
+      "stores": 71,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "브런치앤다이닝37.5(Brunch&Dining37.5)",
@@ -44292,8 +44308,8 @@
     },
     {
       "name": "육회바른연어",
-      "stores": 94,
-      "last_updated": "2026-11-27"
+      "stores": 97,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "육회야문연어",
@@ -44626,8 +44642,8 @@
     },
     {
       "name": "평화로운집",
-      "stores": 8,
-      "last_updated": "2026-11-27"
+      "stores": 9,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "펀비어킹",
@@ -44664,8 +44680,8 @@
     },
     {
       "name": "투다리",
-      "stores": 1359,
-      "last_updated": "2026-11-27"
+      "stores": 1360,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "통파이브",
@@ -45041,8 +45057,8 @@
     },
     {
       "name": "카페봄봄",
-      "stores": 432,
-      "last_updated": "2026-11-27"
+      "stores": 433,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "카페브루빈(cafe BREWBEAN)",
@@ -45195,8 +45211,8 @@
     },
     {
       "name": "쌀통닭",
-      "stores": 78,
-      "last_updated": "2026-11-27"
+      "stores": 79,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "심형래의 영구통닭",
@@ -45355,8 +45371,8 @@
     },
     {
       "name": "장독대",
-      "stores": 19,
-      "last_updated": "2026-11-27"
+      "stores": 20,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "자담인",
@@ -45661,8 +45677,8 @@
     },
     {
       "name": "빽다방",
-      "stores": 1462,
-      "last_updated": "2026-11-27"
+      "stores": 1464,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "빡벳(VAC VIET)",
@@ -45786,8 +45802,8 @@
     },
     {
       "name": "우리동네 국민상회",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "우리동네과일편의점 오롯",
@@ -46167,8 +46183,8 @@
     },
     {
       "name": "비밀(BE.MEAL)베이커리",
-      "stores": 7,
-      "last_updated": "2026-11-27"
+      "stores": 8,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "브릭스도우",
@@ -46505,7 +46521,8 @@
     },
     {
       "name": "복호두",
-      "stores": 109
+      "stores": 110,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "본가이하랑",
@@ -46545,8 +46562,8 @@
     },
     {
       "name": "국수나무",
-      "stores": 261,
-      "last_updated": "2026-11-27"
+      "stores": 262,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "국물떡볶이 텬고",
@@ -46854,8 +46871,8 @@
     },
     {
       "name": "노천민물장어",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "녹지",
@@ -48086,8 +48103,8 @@
     },
     {
       "name": "숙성회136",
-      "stores": 25,
-      "last_updated": "2026-11-27"
+      "stores": 26,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "순곱이네",
@@ -48574,8 +48591,8 @@
     },
     {
       "name": "우지커피(OOZYCOFFEE)",
-      "stores": 199,
-      "last_updated": "2026-11-27"
+      "stores": 210,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "우주라이크(WOULDULIKE)",
@@ -48667,8 +48684,8 @@
     },
     {
       "name": "영계소문옛날통닭",
-      "stores": 55,
-      "last_updated": "2026-11-27"
+      "stores": 56,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "영도통닭",
@@ -48700,8 +48717,8 @@
     },
     {
       "name": "오늘통닭",
-      "stores": 80,
-      "last_updated": "2026-11-27"
+      "stores": 81,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "오닭꼬치",
@@ -49355,8 +49372,8 @@
     },
     {
       "name": "고도",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "경성주막",
@@ -49421,8 +49438,8 @@
     },
     {
       "name": "간이역",
-      "stores": 372,
-      "last_updated": "2026-11-27"
+      "stores": 373,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "감성호프",
@@ -49434,8 +49451,8 @@
     },
     {
       "name": "갓생맥주",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "강남역에서 맥주한잔",
@@ -49572,8 +49589,8 @@
     },
     {
       "name": "아메리칸피자",
-      "stores": 26,
-      "last_updated": "2026-11-27"
+      "stores": 27,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "무모한 피자",
@@ -49613,8 +49630,8 @@
     },
     {
       "name": "신기소",
-      "stores": 20,
-      "last_updated": "2026-11-27"
+      "stores": 21,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "스페셜 초밥",
@@ -49646,8 +49663,8 @@
     },
     {
       "name": "숯토리",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "스구식탁",
@@ -49703,8 +49720,8 @@
     },
     {
       "name": "스시이안앤",
-      "stores": 35,
-      "last_updated": "2026-11-27"
+      "stores": 37,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "스시쿠마",
@@ -49860,8 +49877,8 @@
     },
     {
       "name": "빽보이피자",
-      "stores": 204,
-      "last_updated": "2026-11-27"
+      "stores": 205,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "뽕뜨락피자",
@@ -50146,8 +50163,8 @@
     },
     {
       "name": "지에스25(GS25)",
-      "stores": 17503,
-      "last_updated": "2026-11-27"
+      "stores": 17527,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "간식창고",
@@ -50207,8 +50224,8 @@
     },
     {
       "name": "세븐일레븐",
-      "stores": 12997,
-      "last_updated": "2026-11-27"
+      "stores": 13034,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "스토리웨이(Storyway)",
@@ -50252,8 +50269,8 @@
     },
     {
       "name": "꽈백최선생",
-      "stores": 27,
-      "last_updated": "2026-11-27"
+      "stores": 28,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "꾸분",
@@ -50901,8 +50918,8 @@
     },
     {
       "name": "꾸브라꼬숯불치킨",
-      "stores": 216,
-      "last_updated": "2026-11-27"
+      "stores": 218,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "꾸븐닭선생 숯불두마리치킨",
@@ -50950,8 +50967,8 @@
     },
     {
       "name": "노랑통닭",
-      "stores": 660,
-      "last_updated": "2026-11-06"
+      "stores": 661,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "노마진 두마리치킨",
@@ -50975,8 +50992,8 @@
     },
     {
       "name": "누구나홀딱반한닭",
-      "stores": 244,
-      "last_updated": "2026-11-27"
+      "stores": 246,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "뉴타운강정",
@@ -51108,7 +51125,8 @@
     },
     {
       "name": "엠머그링",
-      "stores": 4
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "엠티엘",
@@ -51371,8 +51389,8 @@
     },
     {
       "name": "지즈",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "지브릭커피(G,BRICK COFFEE)",
@@ -51529,8 +51547,8 @@
     },
     {
       "name": "더타코부스",
-      "stores": 10,
-      "last_updated": "2026-11-27"
+      "stores": 11,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "더밀데이",
@@ -51610,8 +51628,8 @@
     },
     {
       "name": "본도시락",
-      "stores": 440,
-      "last_updated": "2026-11-27"
+      "stores": 441,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "본동네 추어탕",
@@ -51757,8 +51775,8 @@
     },
     {
       "name": "교촌치킨",
-      "stores": 1383,
-      "last_updated": "2026-11-27"
+      "stores": 1384,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "구이쟁이꾼",
@@ -51774,17 +51792,18 @@
     },
     {
       "name": "국민통닭",
-      "stores": 13,
-      "last_updated": "2026-11-27"
+      "stores": 14,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "국제통닭",
-      "stores": 56
+      "stores": 57,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "굽네치킨",
-      "stores": 1122,
-      "last_updated": "2026-11-27"
+      "stores": 1123,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "굽는치킨",
@@ -52099,8 +52118,8 @@
     },
     {
       "name": "한식교",
-      "stores": 3,
-      "last_updated": "2026-11-27"
+      "stores": 4,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "한식끝판왕",
@@ -52121,8 +52140,8 @@
     },
     {
       "name": "한신포차",
-      "stores": 118,
-      "last_updated": "2026-11-27"
+      "stores": 119,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "한쌈대패",
@@ -52182,8 +52201,8 @@
     },
     {
       "name": "벤탄빌라",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "보스턴 샐러드 하우스",
@@ -52561,8 +52580,8 @@
     },
     {
       "name": "고기미담",
-      "stores": 15,
-      "last_updated": "2026-11-27"
+      "stores": 17,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "고기바보",
@@ -52622,8 +52641,8 @@
     },
     {
       "name": "한스(HANS)",
-      "stores": 44,
-      "last_updated": "2026-11-27"
+      "stores": 45,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "핫브레드",
@@ -53310,8 +53329,8 @@
     },
     {
       "name": "욜로PC방",
-      "stores": 52,
-      "last_updated": "2026-11-27"
+      "stores": 53,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "제너스 PC",
@@ -53423,8 +53442,8 @@
     },
     {
       "name": "후라이드 참 잘하는집",
-      "stores": 299,
-      "last_updated": "2026-11-27"
+      "stores": 300,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "후라이드바삭킹",
@@ -53468,8 +53487,8 @@
     },
     {
       "name": "7번가피자",
-      "stores": 203,
-      "last_updated": "2026-11-27"
+      "stores": 205,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "Crew Pizza(크루피자)",
@@ -53502,8 +53521,8 @@
     },
     {
       "name": "고피자(GOPIZZA)",
-      "stores": 109,
-      "last_updated": "2026-11-27"
+      "stores": 110,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "그랩피자",
@@ -53767,8 +53786,8 @@
     },
     {
       "name": "육대장",
-      "stores": 143,
-      "last_updated": "2026-11-27"
+      "stores": 144,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "육도리",
@@ -55201,8 +55220,8 @@
     },
     {
       "name": "타코로",
-      "stores": 12,
-      "last_updated": "2026-11-27"
+      "stores": 13,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "타코비",
@@ -55366,8 +55385,8 @@
     },
     {
       "name": "쥬씨(JUICY)",
-      "stores": 249,
-      "last_updated": "2026-11-27"
+      "stores": 250,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "쥬씨프레소",
@@ -55538,8 +55557,8 @@
     },
     {
       "name": "석암생소금구이",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "선굼터",
@@ -57844,8 +57863,8 @@
     },
     {
       "name": "야키토리소비",
-      "stores": 4,
-      "last_updated": "2026-11-27"
+      "stores": 5,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "어부김호권의청년어부",
@@ -57861,7 +57880,8 @@
     },
     {
       "name": "엠브로돈까스",
-      "stores": 18
+      "stores": 19,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "여부초밥",
@@ -57926,8 +57946,8 @@
     },
     {
       "name": "오레노카츠",
-      "stores": 31,
-      "last_updated": "2026-11-27"
+      "stores": 32,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "오빈라멘",
@@ -58307,8 +58327,8 @@
     },
     {
       "name": "우리분식",
-      "stores": 5,
-      "last_updated": "2026-11-27"
+      "stores": 6,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "우리할매 떡볶이",
@@ -58376,8 +58396,8 @@
     },
     {
       "name": "응급실국물떡볶이",
-      "stores": 193,
-      "last_updated": "2026-11-27"
+      "stores": 194,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "이백장 돈가스",
@@ -58443,8 +58463,8 @@
     },
     {
       "name": "GS25",
-      "stores": 76,
-      "last_updated": "2026-11-27"
+      "stores": 83,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "게릴라스테이크",
@@ -58453,13 +58473,13 @@
     },
     {
       "name": "써브웨이",
-      "stores": 59,
-      "last_updated": "2026-11-27"
+      "stores": 66,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "짐박스피트니스",
-      "stores": 23,
-      "last_updated": "2026-11-27"
+      "stores": 25,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "정원",
@@ -58468,13 +58488,13 @@
     },
     {
       "name": "팔공왕창보쌈",
-      "stores": 24,
-      "last_updated": "2026-11-27"
+      "stores": 25,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "러너펍",
-      "stores": 28,
-      "last_updated": "2026-11-27"
+      "stores": 30,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "커피크루",
@@ -58483,13 +58503,13 @@
     },
     {
       "name": "이프",
-      "stores": 27,
-      "last_updated": "2026-11-27"
+      "stores": 28,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "농가의식탁",
-      "stores": 17,
-      "last_updated": "2026-11-27"
+      "stores": 19,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "선인수산",
@@ -58498,18 +58518,18 @@
     },
     {
       "name": "야야할매김치찜",
-      "stores": 22,
-      "last_updated": "2026-11-10"
+      "stores": 23,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "리은푸드",
-      "stores": 23,
-      "last_updated": "2026-11-27"
+      "stores": 25,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "CU",
-      "stores": 23,
-      "last_updated": "2026-11-27"
+      "stores": 24,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "밥먹자",
@@ -58518,8 +58538,8 @@
     },
     {
       "name": "야화혼술바",
-      "stores": 8,
-      "last_updated": "2026-11-21"
+      "stores": 9,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "2026의좋은형제축제 식당운영",
@@ -58542,18 +58562,18 @@
     },
     {
       "name": "신일통큰보쌈",
-      "stores": 31,
-      "last_updated": "2026-11-27"
+      "stores": 34,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "어서와칼국수",
-      "stores": 8,
-      "last_updated": "2026-11-10"
+      "stores": 9,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "스타벅스",
-      "stores": 12,
-      "last_updated": "2026-11-27"
+      "stores": 15,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "현승에프앤디",
@@ -58562,8 +58582,8 @@
     },
     {
       "name": "전남친순대",
-      "stores": 13,
-      "last_updated": "2026-11-27"
+      "stores": 15,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "서산국화축제위원회",
@@ -58575,8 +58595,8 @@
     },
     {
       "name": "보해명가",
-      "stores": 10,
-      "last_updated": "2026-11-27"
+      "stores": 11,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "담초",
@@ -58585,18 +58605,18 @@
     },
     {
       "name": "평상집",
-      "stores": 11,
-      "last_updated": "2026-11-27"
+      "stores": 12,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "식어도 바삭한 동서재 닭강정",
-      "stores": 7,
-      "last_updated": "2026-11-27"
+      "stores": 8,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "유어쿠키",
-      "stores": 12,
-      "last_updated": "2026-11-27"
+      "stores": 15,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "카페세로숲",
@@ -58604,23 +58624,31 @@
     },
     {
       "name": "마이빈",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 7,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "텐퍼센트커피",
-      "stores": 10,
-      "last_updated": "2026-11-27"
+      "stores": 12,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "금덕푸드",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 9,
+      "last_updated": "2026-11-30"
     },
     {
       "name": "오사카푸드",
-      "stores": 6,
-      "last_updated": "2026-11-27"
+      "stores": 9,
+      "last_updated": "2026-11-30"
+    },
+    {
+      "name": "큰손닭강정",
+      "stores": 4
+    },
+    {
+      "name": "디저트팩토리",
+      "stores": 3
     }
   ],
   "audit": [
@@ -58682,6 +58710,12 @@
       "run_at": "2026-11-27T03:32:21+09:00",
       "new_franchises_added": 0,
       "existing_updated": 243,
+      "window_days": 14
+    },
+    {
+      "run_at": "2026-11-30T02:39:36+09:00",
+      "new_franchises_added": 2,
+      "existing_updated": 250,
       "window_days": 14
     }
   ]
