@@ -1,0 +1,29 @@
+name: Collection regression tests
+on:
+  pull_request:
+    paths: ['.github/workflows/**', 'scripts/**', 'lib/permit-source.mjs', 'tests/**', 'package*.json']
+  push:
+    branches: [main, 'codex/fix-collection-alerts-*']
+    paths: ['.github/workflows/**', 'scripts/**', 'lib/permit-source.mjs', 'tests/**', 'package*.json']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: bash -n scripts/collect-regions.sh scripts/nightly-fetch.sh scripts/fetch-ytd-range.sh
+      - run: npm run build

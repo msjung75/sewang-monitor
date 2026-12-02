@@ -14,7 +14,7 @@ name: Nightly YTD Incremental
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/nightly-ytd-incremental.yml', 'scripts/fetch-ytd-range.sh', 'scripts/collect-permits.mjs', 'scripts/permit_client.py', 'scripts/government-transport.*', 'lib/permit-source.mjs']
+    paths: ['.github/workflows/nightly-ytd-incremental.yml', 'scripts/fetch-ytd-range.sh', 'scripts/collect-permits.mjs', 'scripts/permit_client.py', 'scripts/collect-regions.sh', 'scripts/government-transport.*', 'lib/permit-source.mjs']
   schedule:
     - cron: '15 19 * * *'   # 04:15 KST (메인)
     - cron: '0 21 * * *'    # 06:00 KST (1차 재시도)
@@ -30,7 +30,7 @@ permissions:
 jobs:
   fetch-rolling:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Compute rolling window (KST)
@@ -46,21 +46,7 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           FROM_DATE: ${{ steps.dates.outputs.from }}
           TO_DATE: ${{ steps.dates.outputs.to }}
-        run: |
-          set +e
-          for attempt in 1 2 3; do
-            echo "==== fetch-ytd attempt $attempt/3 ===="
-            bash scripts/fetch-ytd-range.sh
-            rc=$?
-            if [ $rc -eq 0 ]; then
-              echo "success on attempt $attempt"
-              exit 0
-            fi
-            echo "attempt $attempt failed (rc=$rc); sleeping 60s..."
-            sleep 60
-          done
-          echo "::warning::nightly-ytd: fetch 3회 실패 - 이전 스냅샷 유지, 다음 스케줄에 재시도"
-          exit 0
+        run: bash scripts/fetch-ytd-range.sh
       - name: Aggregate YTD
         run: python3 scripts/aggregate-ytd.py
       # 2026-11-20: 행안부 API 지연으로 nightly-trend30 별도 fetch가 타임아웃 → YTD 월별 파일로 trend30 재구성 (신규 매장 탭 최신 유지)

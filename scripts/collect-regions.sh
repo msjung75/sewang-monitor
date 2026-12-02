@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Retry only failed regions. Completed regions remain in this run's staging
+# directory; callers validate the full set before replacing any snapshot.
+collect_regions() {
+  local query="$1"
+  shift
+  local pending=("$@") failed=() r target reason round
+  for round in 1 2; do
+    failed=()
+    if [ "$round" -gt 1 ]; then
+      echo "Retrying ${#pending[@]} failed region(s) after 30 seconds"
+      sleep 30
+    fi
+    for r in "${pending[@]}"; do
+      target="data/tmp/$r.json"
+      echo "::group::region $r (attempt $round/2)"
+      if node scripts/collect-permits.mjs "$query&region=$r" > "$target.tmp" 2> "$target.error"; then
+        mv "$target.tmp" "$target"
+        rm -f "$target.error"
+        ls -la "$target"
+      else
+        # collect-permits emits only a fixed, credential-free reason.
+        cat "$target.error" >&2
+        reason=$(sed -n '1s/:.*//p' "$target.error")
+        rm -f "$target.tmp"
+        case "$reason" in
+          government_key_missing|government_key_invalid|upstream_http_401|upstream_http_403)
+            echo "::endgroup::"
+            echo "::error::Government credential rejected; all existing snapshots preserved."
+            return 1
+            ;;
+        esac
+        failed+=("$r")
+        echo "::warning::Collection incomplete in $r (attempt $round/2); existing snapshots preserved."
+      fi
+      echo "::endgroup::"
+      sleep 2
+    done
+    if [ "${#failed[@]}" -eq 0 ]; then return 0; fi
+    pending=("${failed[@]}")
+  done
+  echo "::error::Government collection incomplete after 2 attempts: ${pending[*]}; all existing snapshots preserved."
+  return 1
+}

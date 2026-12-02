@@ -11,16 +11,8 @@ echo "YTD fetch (영업+폐업 통합): $FROM_DATE -> $TO_DATE"
 mkdir -p data/tmp data/ytd_2026
 rm -f data/tmp/*.json
 
-for r in "${REGIONS[@]}"; do
-  echo "::group::region $r"
-  if ! node scripts/collect-permits.mjs "from=$FROM_DATE&to=$TO_DATE&region=$r&type=all&status=all&maxPages=50" > "data/tmp/$r.json"; then
-    echo "::error::YTD collection failed in $r; all existing monthly data preserved."
-    exit 1
-  fi
-  ls -la "data/tmp/$r.json" 2>/dev/null || true
-  echo "::endgroup::"
-  sleep 2
-done
+source "$(dirname "${BASH_SOURCE[0]}")/collect-regions.sh"
+collect_regions "from=$FROM_DATE&to=$TO_DATE&type=all&status=all&maxPages=50" "${REGIONS[@]}"
 
 python3 << PYEOF
 import json, glob, datetime, os

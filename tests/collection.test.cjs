@@ -28,6 +28,11 @@ test('temporary government failures retry, while invalid credentials fail withou
 test('valid empty government results and pagination are distinct from failure',async()=>{
  const {collectPermits}=await import('../lib/permit-source.mjs');
  assert.equal((await collectPermits({region:'seoul',type:'ilban'},'fixture',{fetcher:async()=>response()})).count,0);
+ for(const items of [{},'',null,[],{item:null},{item:[]}]){
+  const fetcher=async()=>({ok:true,text:async()=>JSON.stringify({response:{body:{totalCount:0,items}}})});
+  assert.equal((await collectPermits({region:'seoul',type:'ilban'},'fixture',{fetcher})).count,0);
+ }
+ await assert.rejects(collectPermits({region:'seoul',type:'ilban'},'fixture',{fetcher:async()=>({ok:true,text:async()=>JSON.stringify({response:{body:{totalCount:1,items:{}}}})})}),/upstream_incomplete_page/);
  const rows=Array.from({length:100},(_,i)=>({MNG_NO:String(i),BPLC_NM:'가상 주막',LCPMT_YMD:'20260901'}));
  const capped=await collectPermits({region:'seoul',type:'ilban',maxPages:'1'},'fixture',{fetcher:async()=>response(rows,101)});
  assert.equal(capped.capped,true);
@@ -83,12 +88,17 @@ function runCollector(script,mode){
  fs.writeFileSync(path.join(root,'bin/node'),`#!/usr/bin/env python3
 import sys,os,json,urllib.parse
 q=urllib.parse.parse_qs(sys.argv[-1]);region=q['region'][0]
-if os.environ['TEST_COLLECTION_MODE']=='failure' and region=='busan':
- print(json.dumps({'error':'login_required'}));sys.exit(1)
+with open('calls.log','a') as f: f.write(region+'\\n')
+calls=open('calls.log').read().splitlines().count(region)
+mode=os.environ['TEST_COLLECTION_MODE']
+if (mode=='failure' and region=='busan') or (mode=='transient' and region=='busan' and calls==1):
+ print('upstream_timeout: previous data preserved.',file=sys.stderr);sys.exit(1)
+if mode=='credential':
+ print('upstream_http_403: previous data preserved.',file=sys.stderr);sys.exit(1)
 rows=[] if region=='jeju' else [{'id':region,'name':'가상 주막','permitDate':'20260910','status':'영업'}]
 print(json.dumps({'items':rows,'count':len(rows),'capped':False}))
 `,{mode:0o755});
- const result=spawnSync('bash',[path.resolve(script)],{cwd:root,env:{...process.env,PATH:path.join(root,'bin')+':'+process.env.PATH,TEST_COLLECTION_MODE:mode},encoding:'utf8'});
+ const result=spawnSync('bash',[path.resolve(script)],{cwd:root,env:{...process.env,PATH:path.join(root,'bin')+':'+process.env.PATH,TEST_COLLECTION_MODE:mode,FROM_DATE:'20260901',TO_DATE:'20261001'},encoding:'utf8'});
  return {root,result,previous,close:()=>fs.rmSync(root,{recursive:true,force:true})};
 }
 test('one failed region fails both scheduled collectors and preserves exact existing snapshots',()=>{
@@ -100,4 +110,28 @@ test('one failed region fails both scheduled collectors and preserves exact exis
 test('complete region collection publishes valid records, accepting a genuinely empty region',()=>{
  const run=runCollector('scripts/nightly-fetch.sh','success');
  try{assert.equal(run.result.status,0,run.result.stderr);const d=JSON.parse(fs.readFileSync(path.join(run.root,'data/trend30_all.json')));assert.equal(d.count,16);assert.deepEqual(d.failures,[]);}finally{run.close();}
+});
+test('collectors retry only a transient failed region and reuse complete regions before publishing',()=>{
+ for(const script of ['scripts/nightly-fetch.sh','scripts/fetch-ytd-range.sh']){
+  const run=runCollector(script,'transient');
+  try{
+   assert.equal(run.result.status,0,run.result.stderr);
+   const calls=fs.readFileSync(path.join(run.root,'calls.log'),'utf8').trim().split('\n');
+   assert.equal(calls.filter(x=>x==='busan').length,2);
+   assert.equal(calls.filter(x=>x==='seoul').length,1);
+   assert.equal(calls.length,18);
+   const file=script.includes('nightly-fetch')?'data/trend30_all.json':'data/ytd_2026/202609.json';
+   assert.notEqual(fs.readFileSync(path.join(run.root,file),'utf8'),run.previous);
+  }finally{run.close();}
+ }
+});
+test('credential rejection stops region collection immediately without retries or snapshot changes',()=>{
+ for(const script of ['scripts/nightly-fetch.sh','scripts/fetch-ytd-range.sh']){
+  const run=runCollector(script,'credential');
+  try{
+   assert.notEqual(run.result.status,0);
+   assert.deepEqual(fs.readFileSync(path.join(run.root,'calls.log'),'utf8').trim().split('\n'),['seoul']);
+   for(const file of ['data/trend30_all.json','data/ytd_2026/202609.json'])assert.equal(fs.readFileSync(path.join(run.root,file),'utf8'),run.previous);
+  }finally{run.close();}
+ }
 });

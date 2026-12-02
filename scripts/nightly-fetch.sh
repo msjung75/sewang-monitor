@@ -1,19 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 BASE_URL="${BASE_URL:-https://sewang-monitor.vercel.app}"
-FROM_DATE=$(TZ=Asia/Seoul date -d "30 days ago" +%Y%m%d)
-TO_DATE=$(TZ=Asia/Seoul date +%Y%m%d)
+FROM_DATE="${FROM_DATE:-$(TZ=Asia/Seoul date -d "30 days ago" +%Y%m%d)}"
+TO_DATE="${TO_DATE:-$(TZ=Asia/Seoul date +%Y%m%d)}"
 export FROM_DATE TO_DATE
 REGIONS=(seoul gyeonggi busan daegu incheon gwangju daejeon ulsan sejong gangwon chungbuk chungnam jeonbuk jeonnam gyeongbuk gyeongnam jeju)
 mkdir -p data/tmp
 rm -f data/tmp/*.json
-for r in "${REGIONS[@]}"; do
-  echo "::group::region $r"
-  node scripts/collect-permits.mjs "from=$FROM_DATE&to=$TO_DATE&region=$r&type=all&maxPages=50" > "data/tmp/$r.json" || echo "$r failed"
-  ls -la "data/tmp/$r.json" 2>/dev/null || true
-  echo "::endgroup::"
-  sleep 2
-done
+source "$(dirname "${BASH_SOURCE[0]}")/collect-regions.sh"
+collect_regions "from=$FROM_DATE&to=$TO_DATE&type=all&maxPages=50" "${REGIONS[@]}"
 python3 << 'PYEOF'
 import json, datetime, os, sys
 sys.path.insert(0, 'scripts')
