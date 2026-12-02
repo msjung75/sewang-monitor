@@ -30,6 +30,7 @@ import math
 import os
 import re
 import shutil
+import tempfile
 import urllib.request
 from permit_client import collect_permits
 from datetime import datetime, timedelta
@@ -182,34 +183,39 @@ def _parse_iso(s):
         return None
 
 
+def validate_raw_snapshot(raw, brands_cfg):
+    blocks = raw.get("brands") if isinstance(raw, dict) else None
+    expected = {brand["name"] for brand in brands_cfg}
+    if not expected or not isinstance(blocks, dict) or set(blocks) != expected or raw.get("complete") is False:
+        raise RuntimeError("Incomplete Apify brand snapshot; previous leads preserved")
+    for block in blocks.values():
+        if not isinstance(block, dict):
+            raise RuntimeError("Invalid Apify brand snapshot; previous leads preserved")
+        items = block.get("items")
+        if not isinstance(items, list) or block.get("count") != len(items) or any(not isinstance(item, dict) for item in items):
+            raise RuntimeError("Invalid Apify brand dataset; previous leads preserved")
+
+
 def main():
     if not os.path.exists(RAW_PATH):
-        print(f"[franchise-proc] raw missing: {RAW_PATH}")
-        return 0
+        raise RuntimeError("Franchise raw snapshot missing; previous leads preserved")
     with open(BRANDS_PATH, "r", encoding="utf-8") as f:
         brands_cfg = json.load(f).get("brands", [])
     with open(RAW_PATH, "r", encoding="utf-8") as f:
         raw = json.load(f)
+    validate_raw_snapshot(raw, brands_cfg)
 
-    # 1) Snapshot last scan's OUT -> PREV (before we overwrite OUT)
-    if os.path.exists(OUT_PATH):
-        try:
-            shutil.copy(OUT_PATH, PREV_PATH)
-        except Exception as e:
-            print(f"[franchise-proc] snapshot prev failed: {e}")
-
-    # 2) Load PREV as the diff reference
+    # Read the last successful output without mutating either snapshot. All
+    # collection/validation must finish before OUT -> PREV is rotated.
     prev_by_id = {}
-    if os.path.exists(PREV_PATH):
-        try:
-            with open(PREV_PATH, "r", encoding="utf-8") as f:
-                prev_data = json.load(f)
-            for l in (prev_data or {}).get("leads", []) or []:
-                sid = l.get("id")
-                if sid:
-                    prev_by_id[str(sid)] = l
-        except Exception as e:
-            print(f"[franchise-proc] prev load failed: {e}")
+    reference_path = OUT_PATH if os.path.exists(OUT_PATH) else PREV_PATH
+    if os.path.exists(reference_path):
+        with open(reference_path, "r", encoding="utf-8") as f:
+            prev_data = json.load(f)
+        for lead in (prev_data or {}).get("leads", []) or []:
+            sid = lead.get("id")
+            if sid:
+                prev_by_id[str(sid)] = lead
 
     first_run = len(prev_by_id) == 0
     if first_run:
@@ -394,8 +400,17 @@ def main():
         "leads": leads,
     }
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=os.path.dirname(OUT_PATH), delete=False) as f:
+            temp_path = f.name
+            json.dump(out, f, ensure_ascii=False, indent=2)
+        if os.path.exists(OUT_PATH):
+            shutil.copyfile(OUT_PATH, PREV_PATH)
+        os.replace(temp_path, OUT_PATH)
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.unlink(temp_path)
     print(
         f"[franchise-proc] total: {counts['total']} "
         f"(confirmed {counts['confirmed']}, lead {counts['lead']}, "
