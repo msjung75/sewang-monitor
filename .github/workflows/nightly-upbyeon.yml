@@ -3,8 +3,8 @@ on:
   schedule:
     # 04:30 KST (메인) — 행안부 publish 직후
     - cron: '30 19 * * *'
-    # 09:30 KST 재시도
-    - cron: '30 0 * * *'
+    # 2026-12-13: 09:30 KST 재실행 제거 — 1회 900~1,850건 호출로 정부 API 하루 한도를
+    # 먼저 써 버려 YTD 수집이 429로 실패했다. 하루 1회 + 호출 예산 1,000건으로 줄인다.
   workflow_dispatch: {}
 
 permissions:
@@ -26,6 +26,7 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           UPBYEON_BASELINE: '20260101'
           OUTPUT: 'data/upbyeon_2026.json'
+          UPBYEON_BUDGET: '1000'
         run: python3 scripts/fetch-upbyeon.py
       - name: Commit via GitHub Contents API
         env:
