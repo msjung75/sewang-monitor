@@ -29,6 +29,13 @@ collect_regions() {
             echo "::error::Government credential rejected; all existing snapshots preserved."
             return 1
             ;;
+          upstream_http_429)
+            # Daily quota exhausted: every further call is rejected until the
+            # quota resets, so stop now instead of spending retries.
+            echo "::endgroup::"
+            echo "::error::Government API daily quota exhausted (HTTP 429); stopped without retries. All existing snapshots preserved."
+            return 1
+            ;;
         esac
         failed+=("$r")
         echo "::warning::Collection incomplete in $r (attempt $round/2); existing snapshots preserved."

@@ -29,6 +29,10 @@ BUDGET = int(os.environ.get("UPBYEON_BUDGET", "3000"))   # 1회 실행 API 호�
 AUTO_MIN = int(os.environ.get("UPBYEON_AUTO_MIN", "2"))  # 자동 브랜드 최소 올해 건수
 CALLS = 0
 TERM_CACHE = {}
+QUOTA_HIT = False  # data.go.kr 하루 호출 한도 초과(HTTP 429)를 만나면 True → 즉시 중단
+
+class QuotaExhausted(RuntimeError):
+    pass
 
 # 모니터링 대상 브랜드: (이름, 서비스key)
 # svc: ilban=일반음식점, hyuge=휴게음식점, danran=단란주점, yuheung=유흥주점
@@ -107,15 +111,26 @@ def is_trivial_rename(old, new):
 async def fetch(sess, svc, ep, params, sem):
     qs = "&".join([f"{k}={urllib.parse.quote(str(v))}" for k,v in params.items()])
     url = f"https://apis.data.go.kr/1741000/{svc}/{ep}?serviceKey={KEY}&{qs}"
-    global CALLS
+    global CALLS, QUOTA_HIT
+    if QUOTA_HIT:
+        raise QuotaExhausted("upstream_http_429")
     async with sem:
+        if QUOTA_HIT:
+            raise QuotaExhausted("upstream_http_429")
         CALLS += 1
         for attempt in range(4):
             try:
                 async with sess.get(url, timeout=aiohttp.ClientTimeout(total=20),
                                      headers={"Accept":"application/json"}) as r:
+                    if r.status == 429:
+                        # 하루 한도 소진: 재시도해도 자정(KST)까지 계속 거절되고, 같은 키를 쓰는
+                        # YTD 수집의 몫까지 깎이므로 바로 멈춘다.
+                        QUOTA_HIT = True
+                        raise QuotaExhausted("upstream_http_429")
                     text = await r.text()
                     return json.loads(text)
+            except QuotaExhausted:
+                raise
             except Exception as e:
                 if attempt == 3: raise RuntimeError(f"{type(e).__name__}: {e}")
                 await asyncio.sleep((2**attempt) * 0.5)
@@ -336,9 +351,18 @@ async def main():
         for i, spec in enumerate(queue, 1):
             if CALLS >= BUDGET:
                 log(f"예산 소진 — {done}개 점검 후 중단 (나머지는 다음 실행)"); break
+            if QUOTA_HIT:
+                log(f"정부 API 하루 한도 초과(429) — {done}개 점검 후 중단, 나머지는 직전 결과 유지"); break
             try:
                 name, data = await process_brand(sess, spec, sem)
+                if QUOTA_HIT:
+                    # 이 브랜드는 일부 호출이 거절된 채 끝났을 수 있으니 저장하지 않는다
+                    log(f"  SKIP {spec['brand']}: 429로 결과 불완전 — 직전 결과 유지")
+                    break
                 results[name] = data
+            except QuotaExhausted:
+                log(f"  SKIP {spec['brand']}: 429 — 직전 결과 유지")
+                break
             except Exception as e:
                 log(f"  ERROR {spec['brand']}: {e}")
                 p = prev.get(spec["brand"])

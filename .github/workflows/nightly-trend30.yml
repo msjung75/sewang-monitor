@@ -1,16 +1,8 @@
 name: nightly-trend30
+# 2026-12-13: 예약 실행 중지 (수동 실행만 남김).
+# Nightly YTD Incremental이 같은 30일 범위를 받아 trend30_all.json을 함께 다시 만들므로(2026-11-20~)
+# 이 작업은 같은 정부 API를 한 번 더 부르는 중복이었다. 하루 호출 한도를 아끼려고 끈다.
 on:
-  push:
-    branches: [main]
-    paths: ['scripts/nightly-fetch.sh', 'scripts/collect-permits.mjs', 'scripts/permit_client.py', 'scripts/collect-regions.sh', 'scripts/government-transport.*', 'lib/permit-source.mjs']
-  schedule:
-    # v16.8: 다중 schedule (silent skip 방어)
-    # v17.14.4: 18:00/19:00 KST 추가 — 행안부 평일 publish (16~19시) 즉시 fetch
-    - cron: '0 19 * * *'    # 04:00 KST (메인)
-    - cron: '30 21 * * *'   # 06:30 KST (재시도)
-    - cron: '30 23 * * *'   # 08:30 KST (재시도)
-    - cron: '0 9 * * *'     # 18:00 KST — 행안부 publish 직후
-    - cron: '0 10 * * *'    # 19:00 KST — publish 재시도
   workflow_dispatch: {}
 
 jobs:

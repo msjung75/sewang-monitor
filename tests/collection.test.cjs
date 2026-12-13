@@ -25,6 +25,11 @@ test('temporary government failures retry, while invalid credentials fail withou
  calls=0;await assert.rejects(collectPermits({region:'seoul',type:'ilban'},'fixture',{fetcher:async()=>{calls++;return {ok:false,status:403};},wait:async()=>{throw Error('unexpected retry');}}));
  assert.equal(calls,1);
 });
+test('daily quota (HTTP 429) is not retried because it cannot succeed until the quota resets',async()=>{
+ const {collectPermits}=await import('../lib/permit-source.mjs');let calls=0;
+ await assert.rejects(collectPermits({region:'seoul',type:'ilban'},'fixture',{fetcher:async()=>{calls++;return {ok:false,status:429};},wait:async()=>{throw Error('unexpected retry');}}),/upstream_http_429/);
+ assert.equal(calls,1);
+});
 test('valid empty government results and pagination are distinct from failure',async()=>{
  const {collectPermits}=await import('../lib/permit-source.mjs');
  assert.equal((await collectPermits({region:'seoul',type:'ilban'},'fixture',{fetcher:async()=>response()})).count,0);
@@ -95,6 +100,8 @@ if (mode=='failure' and region=='busan') or (mode=='transient' and region=='busa
  print('upstream_timeout: previous data preserved.',file=sys.stderr);sys.exit(1)
 if mode=='credential':
  print('upstream_http_403: previous data preserved.',file=sys.stderr);sys.exit(1)
+if mode=='quota':
+ print('upstream_http_429: previous data preserved.',file=sys.stderr);sys.exit(1)
 rows=[] if region=='jeju' else [{'id':region,'name':'가상 주막','permitDate':'20260910','status':'영업'}]
 print(json.dumps({'items':rows,'count':len(rows),'capped':False}))
 `,{mode:0o755});
@@ -130,6 +137,17 @@ test('credential rejection stops region collection immediately without retries o
   const run=runCollector(script,'credential');
   try{
    assert.notEqual(run.result.status,0);
+   assert.deepEqual(fs.readFileSync(path.join(run.root,'calls.log'),'utf8').trim().split('\n'),['seoul']);
+   for(const file of ['data/trend30_all.json','data/ytd_2026/202609.json'])assert.equal(fs.readFileSync(path.join(run.root,file),'utf8'),run.previous);
+  }finally{run.close();}
+ }
+});
+test('daily quota exhaustion stops region collection immediately without retries or snapshot changes',()=>{
+ for(const script of ['scripts/nightly-fetch.sh','scripts/fetch-ytd-range.sh']){
+  const run=runCollector(script,'quota');
+  try{
+   assert.notEqual(run.result.status,0);
+   assert.match(run.result.stdout,/daily quota exhausted/);
    assert.deepEqual(fs.readFileSync(path.join(run.root,'calls.log'),'utf8').trim().split('\n'),['seoul']);
    for(const file of ['data/trend30_all.json','data/ytd_2026/202609.json'])assert.equal(fs.readFileSync(path.join(run.root,file),'utf8'),run.previous);
   }finally{run.close();}
