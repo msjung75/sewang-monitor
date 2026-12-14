@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-13T19:45:52+09:00",
+  "updated": "2026-12-14T09:03:06+09:00",
   "baseline": "20261130",
   "days": 14,
   "region": "metro",
   "score_threshold": 2.0,
-  "total_input": 1619,
-  "recommended_count": 1003,
-  "excluded_count": 616,
+  "total_input": 1616,
+  "recommended_count": 1001,
+  "excluded_count": 615,
   "items": [
     {
       "score": 7.8,
