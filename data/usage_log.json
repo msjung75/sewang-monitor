@@ -1,20 +1,6 @@
 {
-  "updated": "2026-12-20T02:43:02.968Z",
+  "updated": "2026-12-21T07:21:02.925Z",
   "days": {
-    "2026-11-20": {
-      "users": {
-        "u_5c5ee1e2f1460412": {
-          "role": "admin",
-          "visits": 5,
-          "last_event": "visit",
-          "last_ts": 1795180226937,
-          "tabs": {
-            "home": 5
-          }
-        }
-      },
-      "total": 5
-    },
     "2026-11-24": {
       "users": {
         "u_c26a4abb53ff3d3a": {
@@ -78,6 +64,20 @@
           "visits": 1,
           "last_event": "visit",
           "last_ts": 1797734582968,
+          "tabs": {
+            "home": 1
+          }
+        }
+      },
+      "total": 1
+    },
+    "2026-12-21": {
+      "users": {
+        "u_f0b7e85ee20f10ba": {
+          "role": "staff",
+          "visits": 1,
+          "last_event": "visit",
+          "last_ts": 1797837662925,
           "tabs": {
             "home": 1
           }
