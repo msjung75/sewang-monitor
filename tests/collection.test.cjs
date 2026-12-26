@@ -96,6 +96,12 @@ q=urllib.parse.parse_qs(sys.argv[-1]);region=q['region'][0]
 with open('calls.log','a') as f: f.write(region+'\\n')
 calls=open('calls.log').read().splitlines().count(region)
 mode=os.environ['TEST_COLLECTION_MODE']
+if mode=='capped' and region=='gyeongnam':
+ print('collection_page_limit: preserved',file=sys.stderr);sys.exit(1)
+failures={'busan':1,'incheon':1,'sejong':1,'gyeongnam':2}
+if ((mode=='regional-recovery' and calls<=failures.get(region,0)) or
+    (mode=='multiple' and region in ('busan','gyeongnam'))):
+ print('upstream_connection_failed: preserved',file=sys.stderr);sys.exit(1)
 if (mode=='failure' and region=='busan') or (mode=='transient' and region=='busan' and calls==1):
  print('upstream_timeout: previous data preserved.',file=sys.stderr);sys.exit(1)
 if mode=='credential':
@@ -151,5 +157,59 @@ test('daily quota exhaustion stops region collection immediately without retries
    assert.deepEqual(fs.readFileSync(path.join(run.root,'calls.log'),'utf8').trim().split('\n'),['seoul']);
    for(const file of ['data/trend30_all.json','data/ytd_2026/202609.json'])assert.equal(fs.readFileSync(path.join(run.root,file),'utf8'),run.previous);
   }finally{run.close();}
+ }
+});
+
+test('only the last transient failure gets a third attempt before publication',()=>{
+ const run=runCollector('scripts/fetch-ytd-range.sh','regional-recovery');
+ try{
+  assert.equal(run.result.status,0,run.result.stderr);
+  const calls=fs.readFileSync(path.join(run.root,'calls.log'),'utf8').trim().split('\n');
+  assert.deepEqual(calls.slice(17),['busan','incheon','sejong','gyeongnam','gyeongnam']);
+  assert.match(run.result.stdout,/Retrying 1 failed region.*after 60 seconds/);
+  const data=JSON.parse(fs.readFileSync(path.join(run.root,'data/ytd_2026/202609.json')));
+  assert.equal(data.stores.filter(s=>s.id==='gyeongnam').length,1);
+  assert.ok(data.stores.some(s=>s.id==='keep-me'));
+ }finally{run.close();}
+});
+
+test('multiple failures and page limits stop after two rounds without publishing',()=>{
+ for(const [mode,count] of [['multiple',19],['capped',18]]){
+  const run=runCollector('scripts/fetch-ytd-range.sh',mode);
+  try{
+   assert.notEqual(run.result.status,0);
+   const calls=fs.readFileSync(path.join(run.root,'calls.log'),'utf8').trim().split('\n');
+   assert.equal(calls.length,count);
+   assert.equal(fs.readFileSync(path.join(run.root,'data/ytd_2026/202609.json'),'utf8'),run.previous);
+  }finally{run.close();}
+ }
+});
+
+test('YTD splits integrated addresses by district without moving Gyeonggi Gwangju',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'sewang-ytd-'));
+ try{
+  fs.mkdirSync(path.join(root,'data/ytd_2026'),{recursive:true});
+  const stores=['동구','서구','남구','북구','광산구','여수시'].map(d=>'전남광주통합특별시 '+d)
+   .concat(['광주특별시 북구','경기도 광주시','경상남도 창원시','전라남도 목포시','광주광역시 동구'])
+   .map((addr,i)=>({addr,id:String(i),name:'가상 주막',permitDate:'20261201',status:'영업'}));
+  fs.writeFileSync(path.join(root,'data/ytd_2026/202612.json'),JSON.stringify({stores}));
+  const result=spawnSync('python3',[path.resolve('scripts/aggregate-ytd.py')],{cwd:root,encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  const summary=JSON.parse(fs.readFileSync(path.join(root,'data/ytd_2026_summary.json')));
+  assert.deepEqual(summary.by_sido,{'광주':7,'전남':2,'경기':1,'경남':1});
+  assert.deepEqual(summary.by_month['202612'].by_sido,summary.by_sido);
+  assert.equal(summary.total_filtered,stores.length);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('franchise detection returns failure after three failed attempts',()=>{
+ const workflow=fs.readFileSync('.github/workflows/nightly-franchise.yml','utf8');
+ const body=workflow.split('run: |\n')[1].split('\n      - name:')[0];
+ assert.match(body,/python3 scripts\/detect_franchise\.py/);
+ for(const status of [0,1]){
+  const script='python3(){ echo mock-call; return '+status+'; }\nsleep(){ :; }\n'+body;
+  const result=spawnSync('bash',['-c',script],{encoding:'utf8'});
+  assert.equal(result.status,status,result.stderr);
+  assert.equal(result.stdout.match(/mock-call/g).length,status?3:1);
  }
 });

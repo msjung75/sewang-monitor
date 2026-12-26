@@ -117,6 +117,12 @@ def sido_short(addr):
         '강원특별자치도':'강원','전북특별자치도':'전북','제주특별자치도':'제주',
     }
     a = addr.strip()
+    # Keep integrated addresses consistent with index.html regionOf().
+    parts = a.split()
+    if parts and parts[0] in ('전남광주통합특별시', '광주특별시'):
+        if len(parts) < 2:
+            return '기타'
+        return '광주' if parts[1] in ('동구', '서구', '남구', '북구', '광산구') else '전남'
     for k, v in SIDO_MAP.items():
         if a.startswith(k): return v
     return '기타'

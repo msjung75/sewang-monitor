@@ -4,16 +4,17 @@
 collect_regions() {
   local query="$1"
   shift
-  local pending=("$@") failed=() r target reason round
-  for round in 1 2; do
+  local pending=("$@") failed=() r target reason round delay
+  for round in 1 2 3; do
     failed=()
     if [ "$round" -gt 1 ]; then
-      echo "Retrying ${#pending[@]} failed region(s) after 30 seconds"
-      sleep 30
+      delay=$((30 * (round - 1)))
+      echo "Retrying ${#pending[@]} failed region(s) after $delay seconds"
+      sleep "$delay"
     fi
     for r in "${pending[@]}"; do
       target="data/tmp/$r.json"
-      echo "::group::region $r (attempt $round/2)"
+      echo "::group::region $r (attempt $round/3)"
       if node scripts/collect-permits.mjs "$query&region=$r" > "$target.tmp" 2> "$target.error"; then
         mv "$target.tmp" "$target"
         rm -f "$target.error"
@@ -38,14 +39,23 @@ collect_regions() {
             ;;
         esac
         failed+=("$r")
-        echo "::warning::Collection incomplete in $r (attempt $round/2); existing snapshots preserved."
+        echo "::warning::Collection incomplete in $r (attempt $round/3); existing snapshots preserved."
       fi
       echo "::endgroup::"
       sleep 2
     done
     if [ "${#failed[@]}" -eq 0 ]; then return 0; fi
     pending=("${failed[@]}")
+    # Only one remaining transient failure qualifies for a final attempt.
+    if [ "$round" -eq 2 ]; then
+      [ "${#pending[@]}" -eq 1 ] || break
+      # reason is from the sole failed call in this round.
+      case "$reason" in
+        upstream_connection_failed|upstream_timeout|upstream_dns_failed) ;;
+        *) break ;;
+      esac
+    fi
   done
-  echo "::error::Government collection incomplete after 2 attempts: ${pending[*]}; all existing snapshots preserved."
+  echo "::error::Government collection incomplete after $round attempts: ${pending[*]}; all existing snapshots preserved."
   return 1
 }
