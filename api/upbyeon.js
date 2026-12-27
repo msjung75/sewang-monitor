@@ -9,6 +9,7 @@ import { requireReadUser, SALES_ROLES } from '../lib/security.mjs';
 
 import fs from 'fs';
 import path from 'path';
+import { normalizeUpbyeonRegion } from '../lib/upbyeon-region.mjs';
 
 function loadOverrides() {
   try {
@@ -134,7 +135,8 @@ export default async function handler(req, res) {
     const b = brands[req.query.brand];
     if (!b) return res.status(404).json({ error: 'brand not found' });
     const real = (b.upbyeon || []).filter(u => !u.trivial);
-    const enriched = applyOverrides(real, overrides);
+    // 저장본 갱신 전에도 상세 화면에는 주소 기준 지역을 표시한다.
+    const enriched = applyOverrides(real.map(normalizeUpbyeonRegion), overrides);
     return res.status(200).json({
       brand: req.query.brand,
       baseline_date: raw.baseline_date,

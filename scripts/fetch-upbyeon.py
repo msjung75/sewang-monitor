@@ -61,40 +61,8 @@ SERVICES = {
     "yuheung": "entertainment_bars",
 }
 
-# 행안부 자치단체코드 (개방자치단체코드) → 시도·시군구명
-REGION_NAMES = {
-    "3000000":"서울특별시","3010000":"서울 종로구","3020000":"서울 중구","3030000":"서울 용산구",
-    "3040000":"서울 성동구","3050000":"서울 광진구","3060000":"서울 동대문구","3070000":"서울 중랑구",
-    "3080000":"서울 성북구","3090000":"서울 강북구","3100000":"서울 도봉구","3110000":"서울 노원구",
-    "3120000":"서울 은평구","3130000":"서울 서대문구","3140000":"서울 마포구","3150000":"서울 양천구",
-    "3160000":"서울 강서구","3170000":"서울 구로구","3180000":"서울 금천구","3190000":"서울 영등포구",
-    "3200000":"서울 동작구","3210000":"서울 관악구","3220000":"서울 강남구","3230000":"서울 서초구",
-    "3240000":"서울 송파구","3250000":"서울 강동구",
-    "3260000":"부산광역시","3350000":"부산 금정구","3380000":"부산 수영구",
-    "3500000":"대구 달성군","3510000":"인천광역시","3590000":"인천 서구",
-    "3600000":"광주광역시","3620000":"광주 서구","3650000":"광주 광산구",
-    "3680000":"대전 대덕구","3690000":"대전 유성구","3700000":"대전 중구",
-    "3710000":"대전 서구","3720000":"울산광역시","3770000":"울산 울주군",
-    "3800000":"경기도","3810000":"경기 수원시","3820000":"경기 성남시",
-    "3830000":"경기 의정부시","3840000":"경기 안양시","3850000":"경기 부천시",
-    "3860000":"경기 광명시","3870000":"경기 동두천시","3880000":"경기 평택시",
-    "3890000":"경기 안산시","3900000":"경기 고양시","3910000":"경기 과천시",
-    "3920000":"경기 구리시","3930000":"경기 시흥시","3940000":"경기 군포시",
-    "3950000":"경기 의왕시","3960000":"경기 하남시","3970000":"경기 용인시",
-    "3980000":"경기 파주시","3990000":"경기 남양주시","4000000":"경기 오산시",
-    "4010000":"경기 안성시","4020000":"경기 김포시","4030000":"경기 화성시",
-    "4040000":"경기 광주시","4050000":"경기 이천시","4060000":"경기 양주시",
-    "4070000":"경기 포천시","4080000":"경기 여주시","4090000":"경기 연천군",
-    "4100000":"경기 가평군","4110000":"경기 양평군",
-}
-
-def region_name(code):
-    if code in REGION_NAMES: return REGION_NAMES[code]
-    # 모르는 코드는 시도 prefix만 추정
-    if code.startswith("3"): return "기타 시도"
-    if code.startswith("4"): return "기타 도"
-    if code.startswith("5"): return "기타 지역"
-    return code
+# 지역 표시는 발급기관 코드가 아닌 주소의 시도·시군구를 사용한다.
+from upbyeon_region import region_name, normalize_regions
 
 def log(msg):
     sys.stderr.write(f"[upbyeon] {msg}\n"); sys.stderr.flush()
@@ -228,15 +196,16 @@ async def process_brand(sess, spec, sem):
                 reopen_type = "reopened"
             oc = compact(old_name)
             same_brand_before = any(p and oc.startswith(p) for p in own)  # 원래 같은 브랜드였던 지점명 변경
+            addr = cand.get("ROAD_NM_ADDR") or cand.get("LOTNO_ADDR","")
             entry = {
                 "mng_no": cand.get("MNG_NO"),
                 "old_name": old_name,
                 "new_name": new_name,
-                "addr": cand.get("ROAD_NM_ADDR") or cand.get("LOTNO_ADDR",""),
+                "addr": addr,
                 "lcpmt": cand.get("LCPMT_YMD"),
                 "dat_updt": cand.get("DAT_UPDT_PNT"),
                 "region_code": code,
-                "region_name": region_name(code),
+                "region_name": region_name(addr),
                 "trivial": is_trivial_rename(old_name, new_name) or same_brand_before,
                 "baseline_state": baseline_state,
                 "current_state": current_state,
@@ -377,6 +346,8 @@ async def main():
     log(f"DONE → {OUTPUT} | 점검 {done} | calls {CALLS}")
 
 def _save(results):
+    # 순환 점검에서 유지된 이전 브랜드도 주소 기반 표시로 교정한다.
+    normalize_regions(results)
     out = {
         "updated": time.strftime("%Y-%m-%dT%H:%M:%S+09:00", time.localtime()),
         "baseline_date": BASELINE,
