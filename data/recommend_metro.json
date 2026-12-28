@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-28T00:11:03+09:00",
+  "updated": "2026-12-28T07:54:16+09:00",
   "baseline": "20261214",
   "days": 14,
   "region": "metro",
   "score_threshold": 2.0,
-  "total_input": 1249,
-  "recommended_count": 737,
-  "excluded_count": 512,
+  "total_input": 1235,
+  "recommended_count": 730,
+  "excluded_count": 505,
   "items": [
     {
       "score": 7.5,
@@ -2814,22 +2814,6 @@
     },
     {
       "score": 3.2,
-      "name": "주식회사더하우스에프앤비",
-      "addr": "서울특별시 강남구 압구정로 165, 현대백화점본점 지하1층 (압구정동)",
-      "type": "일반음식점",
-      "type_key": "ilban",
-      "bzstat": "기타",
-      "permitDate": "20261216",
-      "mng_no": "3220000-101-2026-01340",
-      "tel": "",
-      "reasons": [
-        "수도권",
-        "ilban+1.0",
-        "+회"
-      ]
-    },
-    {
-      "score": 3.2,
       "name": "료혼일품관",
       "addr": "서울특별시 도봉구 도봉로150마길 34, 지상1층 147, 148호 (방학동, 도봉 롯데캐슬 골든파크)",
       "type": "일반음식점",
@@ -3285,6 +3269,22 @@
       "bzstat": "한식",
       "permitDate": "20261224",
       "mng_no": "5600000-101-2026-00233",
+      "tel": "",
+      "reasons": [
+        "수도권",
+        "ilban+1.0",
+        "한식+1.0"
+      ]
+    },
+    {
+      "score": 3.0,
+      "name": "투다리 옥정신도시점",
+      "addr": "경기도 양주시 옥정동로5다길 9, 1층 일부 (옥정동)",
+      "type": "일반음식점",
+      "type_key": "ilban",
+      "bzstat": "한식",
+      "permitDate": "20261224",
+      "mng_no": "5590000-101-2026-00300",
       "tel": "",
       "reasons": [
         "수도권",
