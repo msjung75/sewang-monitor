@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:16:52.548Z",
+  "updated": "2026-12-30T06:26:12.734Z",
   "days": {
     "2026-12-08": {
       "users": {
@@ -101,6 +101,20 @@
           "visits": 1,
           "last_event": "visit",
           "last_ts": 1798265812548,
+          "tabs": {
+            "home": 1
+          }
+        }
+      },
+      "total": 1
+    },
+    "2026-12-30": {
+      "users": {
+        "u_5c5ee1e2f1460412": {
+          "role": "admin",
+          "visits": 1,
+          "last_event": "visit",
+          "last_ts": 1798611972734,
           "tabs": {
             "home": 1
           }
