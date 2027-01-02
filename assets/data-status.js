@@ -1,7 +1,8 @@
 /* Persistent recovery/loading notices outside rerendered dashboard content. */
 (function(){
   'use strict';
-  const labels={'trend30_all.json':'최근 인허가','ytd_2026_summary.json':'올해 누적 분석','customers_hash.json':'공유 거래처'};
+  const ytdName=()=>window.ytdFile?ytdFile():'ytd_2026_summary.json';
+  const labelMap=()=>({'trend30_all.json':'최근 인허가',[ytdName()]:'연 누적 분석','customers_hash.json':'공유 거래처'});
   let recoveryNotice='',recoveryFailed=false;
   function notices(){
     const main=document.querySelector('.main');
@@ -34,7 +35,7 @@
       }
       host.append(box);
     }
-    const statuses=window.APP_DATA_STATE||{},files=Object.keys(labels).filter(f=>ME.role!=='owner'||f!=='customers_hash.json');
+    const labels=labelMap(),statuses=window.APP_DATA_STATE||{},files=Object.keys(labels).filter(f=>ME.role!=='owner'||f!=='customers_hash.json');
     const failed=files.filter(f=>['error','denied','session-expired'].includes(statuses[f]));
     const loading=files.filter(f=>statuses[f]==='loading');
     if(failed.length||loading.length){
@@ -46,7 +47,7 @@
         const retry=document.createElement('button');retry.type='button';retry.className='si-btn';
         const expired=failed.some(f=>statuses[f]==='session-expired');
         retry.textContent=expired?'로그인 다시 확인':'자료 다시 불러오기';
-        retry.onclick=()=>{if(expired){location.reload();return;}if(failed.includes('trend30_all.json'))loadNightlyCache();if(failed.includes('ytd_2026_summary.json'))loadYTDSummary();document.dispatchEvent(new CustomEvent('sewang:retry-data'));};
+        retry.onclick=()=>{if(expired){location.reload();return;}if(failed.includes('trend30_all.json'))loadNightlyCache();if(failed.includes(ytdName()))loadYTDSummary();document.dispatchEvent(new CustomEvent('sewang:retry-data'));};
         box.append(retry);
       }
       host.append(box);

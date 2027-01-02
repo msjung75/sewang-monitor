@@ -19,16 +19,17 @@
   function refreshData(){
     const seen=new Set();
     rows=(ST.permits||[]).filter(s=>{if(!s.id||seen.has(s.id)||(window._excludedStoreSet||{})[s.id])return false;seen.add(s.id);return true;});
-    if(brandSource!==window.YTD || brandAliases!==window.BRAND_ALIASES || brandOverrides!==window.BRAND_OVERRIDES){
-      brandSource=window.YTD;brandAliases=window.BRAND_ALIASES;brandOverrides=window.BRAND_OVERRIDES;brands=[];
+    const Y=window.ytdIntelView?ytdIntelView():window.YTD;
+    if(brandSource!==Y || brandAliases!==window.BRAND_ALIASES || brandOverrides!==window.BRAND_OVERRIDES){
+      brandSource=Y;brandAliases=window.BRAND_ALIASES;brandOverrides=window.BRAND_OVERRIDES;brands=[];
       const groups=new Map();
-      Object.entries(window.YTD&&YTD.by_brand||{}).forEach(([name,b])=>{
+      Object.entries(Y&&Y.by_brand||{}).forEach(([name,b])=>{
         const canonical=(window.BRAND_ALIASES||{})[I.norm(name)]||name;
         if((window._excludedBrandSet||{})[name]||(window._excludedBrandSet||{})[canonical])return;
         const key=I.norm(canonical);if(!groups.has(key))groups.set(key,{brand:canonical,stores:[]});
         Object.values(b.monthly||{}).forEach(m=>groups.get(key).stores.push(...(m.stores||[]).filter(s=>!(window._excludedStoreSet||{})[s.id])));
       });
-      groups.forEach(g=>{g.metrics=I.brandMetrics(g.stores,Date.parse(YTD.at)||Date.now());if(g.metrics.stores.length>=2)brands.push(g);});
+      groups.forEach(g=>{g.metrics=I.brandMetrics(g.stores,Date.parse(Y.at)||Date.now());if(g.metrics.stores.length>=2)brands.push(g);});
       brands.sort((a,b)=>b.metrics.current90-a.metrics.current90);
     }
   }
@@ -48,7 +49,7 @@
     refreshData();
     host.innerHTML=heading()+'<div id="si-tabs">'+tabs()+'</div><div id="si-content" role="tabpanel" aria-labelledby="si-tab-'+view+'"></div>';
     bindTabs();
-    const file=view==='sales'?'trend30_all.json':'ytd_2026_summary.json';
+    const file=view==='sales'?'trend30_all.json':(window.ytdFile?ytdFile():'ytd_2026_summary.json');
     const usable=view==='sales'?(ST.permits||[]).length>0:!!window.YTD;
     const state=(window.APP_DATA_STATE||{})[file];
     if(!usable && state!=='ready'){
@@ -119,7 +120,7 @@
     $('si-recheck').onclick=async()=>{const button=$('si-recheck');button.disabled=true;button.textContent='주소·후보 비교 중…';try{await analyzeStore(s);save();renderLeadRows();}catch(err){button.textContent='확인 실패 · 다시 시도';button.disabled=false;}};
   }
   function renderTrends(){
-    const data=window.YTD, loaded=data&&data.months_loaded||[];
+    const data=window.ytdIntelView?ytdIntelView():window.YTD, loaded=data&&data.months_loaded||[];
     const cutoff=new Date(data&&data.at||Date.now());const yearMonth=new Date(+cutoff+9*3600000).toISOString().slice(0,7).replace('-','');
     const months=loaded.filter(m=>m<yearMonth).sort().slice(-2);
     if(months.length<2){$('si-content').innerHTML='<div class="si-panel si-empty">완료된 월 자료가 2개월 이상 필요합니다. 진행 중인 월을 지난달 전체와 비교하지 않습니다.</div>';return;}
@@ -145,7 +146,7 @@
       return g.metrics.current90>0;
     });
     $('si-content').innerHTML='<div class="si-toolbar"><input type="search" id="si-brand-search" aria-label="브랜드 검색" placeholder="브랜드명 검색" value="'+esc(query)+'"><select id="si-brand-scope" aria-label="브랜드 범위"><option value="all">전국 · 지방 확산 포함</option><option value="metro">수도권 최근 인허가 있음</option></select></div>'+
-      metrics([[num(list.length),existing?'기존 브랜드 후보':'신생·미분류 브랜드 후보'],[num(list.filter(x=>x.metrics.previous90>=3&&x.metrics.change>0).length),'직전 90일 대비 증가'],[num(list.filter(x=>x.metrics.signal.includes('→')).length),'지방 → 수도권 이동 관측'],[renderTime(window.YTD&&YTD.at),'브랜드 데이터 기준일']])+
+      metrics([[num(list.length),existing?'기존 브랜드 후보':'신생·미분류 브랜드 후보'],[num(list.filter(x=>x.metrics.previous90>=3&&x.metrics.change>0).length),'직전 90일 대비 증가'],[num(list.filter(x=>x.metrics.signal.includes('→')).length),'지방 → 수도권 이동 관측'],[renderTime((window.ytdIntelView?ytdIntelView():window.YTD||{}).at),'브랜드 데이터 기준일']])+
       '<p class="si-note">'+(existing?'공정위 마스터에서 인식되거나 이 브라우저에서 거래 등록한 브랜드입니다. 브랜드 거래 등록은 전 지점 거래를 뜻하지 않으며, 미등록을 세왕 미거래로 단정하지 않습니다.':'공정위 마스터에서 인식되지 않고 거래 등록도 없는 다점포 후보입니다. 신규 브랜드·실제 가맹사업 여부는 본사 확인이 필요합니다.')+' 90일 실적은 실제 출점이 아닌 인허가 관측입니다. 표본 밖 오래된 지점은 누락될 수 있어 총 매장수·서울 진출 확률로 해석하지 않습니다.</p>'+
       '<div class="si-panel"><div class="si-panel-head"><h2>'+(existing?'확장 지점 · 본사 영업':'새롭게 관측된 다점포 브랜드')+'</h2><small>최근 90일 인허가순 · 상위 80개</small></div><div class="si-table-wrap"><table class="si-table"><thead><tr><th>브랜드 · 판단 근거</th><th>직전 90일</th><th>최근 90일</th><th>수도권</th><th>관측 폐업</th><th>거래 정보</th></tr></thead><tbody>'+list.slice(0,80).map((g,i)=>'<tr><td><button data-brand-index="'+i+'"><b>'+esc(g.brand)+'</b><small>'+esc(g.metrics.signal)+'</small></button></td><td class="num">'+g.metrics.previous90+'</td><td class="num">'+g.metrics.current90+'<small>'+(g.metrics.previous90>=3?(g.metrics.change>0?'+':'')+g.metrics.change+'%':'작은 표본 · 비율 생략')+'</small></td><td class="num">'+g.metrics.metro90+'</td><td class="num">'+g.metrics.closed90+'</td><td>'+tag(isCustomerBrand(g.brand)?'거래 등록 있음':'거래 여부 미입력',isCustomerBrand(g.brand)?'good':'')+'</td></tr>').join('')+'</tbody></table></div>'+(list.length?'':'<div class="si-empty">현재 조건의 브랜드가 없습니다. 전국으로 범위를 넓히거나 데이터 로딩 상태를 확인하세요.</div>')+'</div><aside id="si-brand-detail" class="si-panel si-detail" style="position:static;margin-top:16px"><p>브랜드명을 누르면 지역 이동 근거와 기존 상세 분석을 확인할 수 있습니다.</p></aside>';
     $('si-brand-scope').value=scope;

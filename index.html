@@ -745,13 +745,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 <!-- ======= PAGE: 프랜차이즈 ======= -->
 <div class="page" id="pg-fr">
+  <div class="ytd-year-toggle"></div>
 
   <div class="alert-banner">
     <span class="aico">🏪</span>
     <div>
-      <strong style="color:var(--c1)">올해 누적 (2026년 1월~)</strong><br>
+      <strong style="color:var(--c1)" id="fr-ytd-title">2026년 누적 (1월~)</strong><br>
       <span id="fr-ytd-summary" style="font-size:13px">개점 <strong style="color:#34d399">집계 중...</strong> · 폐업 <strong style="color:#f87171">집계 중...</strong></span><br>
-      <span style="font-size:10.5px;color:var(--txt3);line-height:1.5">⚠ <strong>2026년 이후 인허가 매장</strong>만 집계 (전국 · <span id="lbl-fr-scope">상호명 패턴</span>)<br>※ 2025년 이전 인허가 매장의 폐업은 미포함 — 별도 cron 필요</span>
+      <span style="font-size:10.5px;color:var(--txt3);line-height:1.5">⚠ <strong id="fr-ytd-scope-year">2026년 인허가 매장</strong>만 집계 (전국 · <span id="lbl-fr-scope">상호명 패턴</span>)<br>※ 그 이전 인허가 매장의 폐업은 미포함</span>
     </div>
   </div>
 
@@ -765,7 +766,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   </div>
 
   <div class="card">
-    <div class="card-title">확장 중인 브랜드 (올해 누적 · 2건 이상 출점)</div>
+    <div class="card-title">확장 중인 브랜드 (누적 · 2건 이상 출점)</div>
     <table class="rtbl" id="tbl-brand">
       <tr><td style="color:var(--txt3);text-align:center;padding:24px;font-size:12px">브랜드 자료를 불러오고 있습니다…</td></tr>
     </table>
@@ -849,10 +850,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 <!-- ======= PAGE: 📈 추이 분석 (v15.16) ======= -->
 <div class="page" id="pg-trend">
+  <div class="ytd-year-toggle"></div>
   <div class="alert-banner">
     <span class="aico">📈</span>
     <div>
-      <strong style="color:var(--c1)">올해 창업 추이 분석</strong><br>
+      <strong style="color:var(--c1)" id="trend-banner-title">창업 추이 분석</strong><br>
       <span style="font-size:12px">월별 패턴 · 브랜드 성장 · 지역 분포 · 카테고리별 흐름</span>
     </div>
   </div>
@@ -876,6 +878,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     <div class="card-title">📅 월별 신규/폐점 <span id="trend-month-range" style="color:var(--txt3);font-size:10px;font-weight:500;margin-left:auto">(1~6월)</span></div>
     <div id="trend-month-summary" style="font-size:11.5px;color:var(--txt2);margin-bottom:10px"></div>
     <div id="trend-month-chart"></div>
+  </div>
+  <!-- 2027-01-02: 연도 비교 (작년 같은 달 전체) -->
+  <div class="card" id="card-year-compare" style="margin-bottom:12px;padding:16px;border-left:3px solid #7dd3fc">
+    <div class="card-title">📊 연도별 창업 비교 <span id="yc-title" style="color:var(--txt3);font-size:10px;font-weight:500;margin-left:auto"></span></div>
+    <div id="yc-summary" style="font-size:11.5px;color:var(--txt2);margin-bottom:12px;line-height:1.5">비교 자료를 불러오는 중…</div>
+    <div id="yc-chart"></div>
+    <div style="font-size:10px;color:var(--txt3);margin-top:8px;line-height:1.5">※ 창업 = 그 달 인허가 건수(이후 폐업한 곳 포함, 위 분류 선택 적용). 진행 중인 달은 작년 같은 달 전체와 비교돼 적게 보입니다.</div>
   </div>
   <!-- 브랜드 검색 → 월별 라인 -->
   <div class="card" style="margin-bottom:12px;padding:16px">
@@ -911,11 +920,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 </div>
 
 <div class="page" id="pg-map">
+  <div class="ytd-year-toggle"></div>
   <div class="alert-banner">
     <span class="aico">🗺️</span>
     <div>
       <strong style="color:var(--c1)">매장 위치 지도 (Kakao)</strong><br>
-      <span style="font-size:12px">올해 신규 매장 핀 + 영업대상 브랜드 highlight + 시·도 heatmap</span><br>
+      <span style="font-size:12px"><span id="map-banner-year">올해</span> 신규 매장 핀 + 영업대상 브랜드 highlight + 시·도 heatmap</span><br>
       <span style="font-size:10.5px;color:var(--txt3)">매장 클릭 → 상세 + 추적 추가 가능</span>
     </div>
   </div>
@@ -2175,9 +2185,9 @@ function renderFr(){
   var cardTitleEl = document.querySelector('#pg-fr .card-title');
   if (cardTitleEl) cardTitleEl.textContent = isCafe
     ? '☕ 카페·빵 출점 (최근 30일 · 참고)'
-    : '확장 중인 브랜드 (올해 누적 · 2건 이상 출점)';
+    : '확장 중인 브랜드 (' + ytdYL() + ' 누적 · 2건 이상 출점)';
   if (!list.length) {
-    var source = isCafe ? 'trend30_all.json' : 'ytd_2026_summary.json';
+    var source = isCafe ? 'trend30_all.json' : ytdFile();
     var state = (window.APP_DATA_STATE || {})[source];
     var loaded = isCafe ? !!(ST.trend30 && ST.trend30.stores) : !!(window.YTD && YTD.by_brand);
     var message = loaded ? '현재 조건의 반복 출점 브랜드가 없습니다.'
@@ -2389,7 +2399,7 @@ function mergeClosuresIntoYTD(closures){
     var c = closures[i];
     if (!c.closedDate || c.closedDate.length !== 8) continue;
     var yyyymm = c.closedDate.slice(0, 6);
-    if (yyyymm < '202601') continue;  // 올해 폐업만
+    if (yyyymm.slice(0,4) !== String(window.YTD_YEAR)) continue;  // 보고 있는 연도의 폐업만
     var brand = brandOfFn(c.name) || c.name;
     if (!window.YTD.by_brand[brand]) {
       window.YTD.by_brand[brand] = { total_open: 0, total_closed: 0, monthly: {} };
@@ -2402,7 +2412,7 @@ function mergeClosuresIntoYTD(closures){
       var store = {
         id: c.id, name: c.name, addr: c.addr,
         permitDate: c.permitDate, closedDate: c.closedDate,
-        type: c.type, closed: true,
+        type: c.type, closed: true, lateClosure: true,
       };
       b.monthly[yyyymm].stores.push(store);
       b.monthly[yyyymm].closed += 1;
@@ -2575,19 +2585,196 @@ function applyFranchiseLookup(lookup){
   window._segmentAliasesBuilt = false;
   if (typeof buildSegmentAliases === 'function') buildSegmentAliases();
 }
+// ═══ 연도 전환 (2027-01-02) ═══ 연도별 요약(data/ytd_YYYY_summary.json)을 골라 보고, 작년·올해를 비교한다.
+// 기본 연도: 1월에는 작년(올해 자료가 거의 없음), 2월부터 올해. 연도 버튼으로 언제든 전환.
+function ytdNowKST(){ return new Date(Date.now() + 9 * 3600000); }
+function ytdYearList(){
+  if (Array.isArray(window.SEWANG_YTD_YEARS) && window.SEWANG_YTD_YEARS.length) return window.SEWANG_YTD_YEARS.map(String);
+  var y = Math.max(ytdNowKST().getUTCFullYear(), 2026), a = [];
+  if (y - 1 >= 2026) a.push(String(y - 1));
+  a.push(String(y));
+  return a;
+}
+function ytdDefaultYear(){
+  var list = ytdYearList();
+  return (list.length > 1 && ytdNowKST().getUTCMonth() === 0) ? list[0] : list[list.length - 1];
+}
+window.YTD_SNAP = window.YTD_SNAP || {};      // 연도 → 요약 원본 (메모리)
+window.YTD_COUNTS = window.YTD_COUNTS || {};  // 연도 → 분류별 월 창업 건수 (원본을 비운 연도용)
+window.YTD_MISSING = window.YTD_MISSING || {}; // 연도 → 아직 자료 없음
+window.YTD_YEAR = window.YTD_YEAR || ytdDefaultYear();
+function ytdFile(y){ return 'ytd_' + (y || window.YTD_YEAR) + '_summary.json'; }
+function ytdYL(){ return window.YTD_YEAR + '년'; }
+async function fetchYtdYear(y){
+  var r = await fetchAppData('/data/' + ytdFile(y) + '?_=' + Date.now(), { cache: 'no-store' });
+  var snapshot = await r.json();
+  if (!snapshot || !snapshot.by_brand || !Array.isArray(snapshot.months_loaded)) throw new Error('invalid_snapshot');
+  return snapshot;
+}
+// 분류별 월 창업(인허가) 건수 — 그 달 인허가 전체(이후 폐업 포함). 전환 매장·옛 매장 폐업 주입분은 제외해 연도 간 같은 기준.
+function ytdMonthlyPermits(snapshot, cat){
+  var out = {};
+  if (!snapshot || !snapshot.by_brand) return out;
+  var yr = String(snapshot.year || '');
+  for (var b in snapshot.by_brand) {
+    var mo = snapshot.by_brand[b].monthly || {};
+    for (var m in mo) {
+      if (yr && m.slice(0,4) !== yr) continue;
+      var stores = mo[m].stores || [];
+      for (var i = 0; i < stores.length; i++) {
+        var st = stores[i];
+        if (st.conv || st.lateClosure) continue;
+        if (!isCatStore(st, cat)) continue;
+        if (window._excludedStoreSet && window._excludedStoreSet[st.id]) continue;
+        try { if (isExcluded(st)) continue; } catch(e){}
+        var k = parseInt(m.slice(4,6), 10);
+        out[k] = (out[k] || 0) + 1;
+      }
+    }
+  }
+  return out;
+}
+function ytdCountsFor(year, cat){
+  var snap = window.YTD_SNAP[year];
+  if (snap) return ytdMonthlyPermits(snap, cat);
+  var c = window.YTD_COUNTS[year];
+  return c ? (c[cat] || {}) : null;
+}
+// 영업 인텔리전스(최근 90일·완료월 비교)는 연도를 걸쳐 이어진 자료가 필요 → 메모리에 있는 두 연도를 합친 보기
+function ytdIntelView(){
+  var list = ytdYearList();
+  var a = list.length > 1 ? window.YTD_SNAP[list[0]] : null, b = window.YTD_SNAP[list[list.length - 1]];
+  if (!a || !b) return b || a || window.YTD;
+  var c = window._ytdIntelCache, flag = (a._convInjected ? 1 : 0) + ':' + (b._convInjected ? 1 : 0);
+  if (c && c.a === a && c.b === b && c.flag === flag) return c.v;
+  var by = {};
+  [a, b].forEach(function(snap){
+    for (var k in snap.by_brand) {
+      var src = snap.by_brand[k], d = by[k] || (by[k] = { total_open: 0, total_closed: 0, monthly: {} });
+      d.total_open += src.total_open || 0; d.total_closed += src.total_closed || 0;
+      for (var m in (src.monthly || {})) d.monthly[m] = src.monthly[m];
+    }
+  });
+  var v = { at: String(a.at || '') > String(b.at || '') ? a.at : b.at, year: 'rolling',
+            months_loaded: (a.months_loaded || []).concat(b.months_loaded || []).sort(), by_brand: by,
+            by_month: Object.assign({}, a.by_month || {}, b.by_month || {}) };
+  window._ytdIntelCache = { a: a, b: b, flag: flag, v: v };
+  return v;
+}
+// 선택하지 않은 연도를 백그라운드로 받아 비교 카드·인텔리전스에 쓴다
+async function ytdLoadCompanion(force){
+  var list = ytdYearList(), cur = list[list.length - 1], nowM = ytdNowKST().getUTCMonth() + 1;
+  for (var i = 0; i < list.length; i++) {
+    var y = list[i];
+    if (y === window.YTD_YEAR) continue;
+    var stamp = (window._ytdCompanionAt || {})[y] || 0;
+    if (!force && Date.now() - stamp < 30 * 60 * 1000) continue;
+    (window._ytdCompanionAt = window._ytdCompanionAt || {})[y] = Date.now();
+    try {
+      var snap = await fetchYtdYear(y);
+      delete window.YTD_MISSING[y];
+      window.YTD_COUNTS[y] = { all: ytdMonthlyPermits(snap,'all'), sool: ytdMonthlyPermits(snap,'sool'), food: ytdMonthlyPermits(snap,'food'), cafe: ytdMonthlyPermits(snap,'cafe') };
+      // 올해 자료는 항상 보관, 작년 자료는 상반기(90일 비교가 작년에 걸침)에만 보관 — 휴대폰 메모리 절약
+      if (y === cur || nowM <= 6) window.YTD_SNAP[y] = snap; else delete window.YTD_SNAP[y];
+    } catch(e) {
+      if (e && e.status === 404) window.YTD_MISSING[y] = true;
+      console.warn('[YTD] ' + y + ' 비교 자료 없음:', e && e.message);
+    }
+  }
+  try { renderYearToggle(); } catch(e){}
+  try { renderYearCompare(); } catch(e){}
+  try { if (typeof renderIntelligence === 'function') renderIntelligence(); } catch(e){}
+}
+function renderYearToggle(){
+  var list = ytdYearList();
+  document.querySelectorAll('.ytd-year-toggle').forEach(function(host){
+    if (list.length < 2) { host.innerHTML = ''; return; }
+    host.innerHTML = '<div class="chips" style="margin-bottom:10px">' + list.map(function(y){
+      var missing = window.YTD_MISSING[y];
+      return '<div class="chip' + (y === window.YTD_YEAR ? ' on' : '') + '" data-year="' + y + '"' + (missing ? ' style="opacity:.5" title="아직 자료 없음"' : '') + '>' + y + '년' + (missing ? ' (자료 없음)' : '') + '</div>';
+    }).join('') + '</div>';
+    host.querySelectorAll('[data-year]').forEach(function(c){ c.onclick = function(){ setYtdYear(c.dataset.year); }; });
+  });
+}
+async function setYtdYear(y){
+  y = String(y);
+  if (y === window.YTD_YEAR || ytdYearList().indexOf(y) < 0 || window._ytdSwitching) return;
+  var prev = window.YTD_YEAR;
+  window._ytdSwitching = true;
+  window.YTD_YEAR = y;
+  try { renderYearToggle(); updateMonthRangeLabels(); } catch(e){}
+  var ok = false;
+  try {
+    if (window.YTD_SNAP[y]) { ytdApplySnapshot(window.YTD_SNAP[y]); ok = true; }
+    else ok = await loadYTDSummary();
+  } catch(e){}
+  if (!ok) {   // 해당 연도 자료가 아직 없으면 되돌린다
+    window.YTD_YEAR = prev;
+    if (window.YTD_SNAP[prev]) ytdApplySnapshot(window.YTD_SNAP[prev]);
+    try { if (typeof showToast === 'function') showToast('📅', y + '년 자료가 아직 없습니다', '첫 인허가 자료가 수집되면 볼 수 있습니다.'); } catch(e){}
+  }
+  window._ytdSwitching = false;
+  try { renderYearToggle(); updateMonthRangeLabels(); } catch(e){}
+}
+// 2026 vs 2027 월별 창업 비교 (추이 탭) — 작년 같은 달 전체와 비교
+function renderYearCompare(){
+  var chart = document.getElementById('yc-chart'), sum = document.getElementById('yc-summary'), title = document.getElementById('yc-title'), card = document.getElementById('card-year-compare');
+  if (!chart || !card) return;
+  var list = ytdYearList();
+  if (list.length < 2) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  var py = list[0], cy = list[1], cat = (typeof activeChip === 'function' && activeChip('chip-trend-cat')) || 'all';
+  if (title) title.textContent = py + '년 vs ' + cy + '년 · 같은 달 전체';
+  var P = ytdCountsFor(py, cat), C = ytdCountsFor(cy, cat);
+  if (!P && !C) { sum.textContent = '비교 자료를 불러오는 중…'; chart.innerHTML = ''; return; }
+  P = P || {}; C = C || {};
+  var nowYM = ytdNowKST().toISOString().slice(0,7).replace('-',''), maxN = 1, rows = [], totP = 0, totC = 0, cMonths = [];
+  for (var k = 1; k <= 12; k++) {
+    if (!P[k] && !C[k]) continue;
+    maxN = Math.max(maxN, P[k] || 0, C[k] || 0);
+    rows.push(k);
+    if (C[k]) { cMonths.push(k); totC += C[k]; totP += P[k] || 0; }
+  }
+  function pct(a, b){ if (!b) return ''; var d = Math.round((a - b) / b * 100); return (d >= 0 ? '+' : '') + d + '%'; }
+  if (!cMonths.length) {
+    sum.innerHTML = '<b>' + cy + '년</b> 인허가 자료가 아직 없습니다. 첫 자료가 들어오면 ' + py + '년 같은 달과 나란히 비교됩니다.';
+  } else {
+    var d = totC - totP;
+    sum.innerHTML = cy + '년 ' + cMonths[0] + (cMonths.length > 1 ? '~' + cMonths[cMonths.length-1] : '') + '월 창업 <b style="color:#7dd3fc">' + totC.toLocaleString() + '</b>건 · '
+      + py + '년 같은 달 <b style="color:var(--txt2)">' + totP.toLocaleString() + '</b>건 · <b style="color:' + (d >= 0 ? '#34d399' : '#f87171') + '">' + (d >= 0 ? '+' : '') + d.toLocaleString() + '건 (' + pct(totC, totP) + ')</b>';
+  }
+  var html = '';
+  rows.forEach(function(k){
+    var p = P[k] || 0, c = C[k] || 0, running = (cy + (k < 10 ? '0' : '') + k) === nowYM;
+    var diff = c ? '<span style="color:' + (c >= p ? '#34d399' : '#f87171') + ';font-weight:700">' + pct(c, p) + '</span>' + (running ? '<div style="font-size:9px;color:var(--txt3)">진행 중</div>' : '') : '<span style="color:var(--txt3)">—</span>';
+    html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11.5px">'
+      + '<div style="width:30px;color:var(--txt2);font-weight:600">' + k + '월</div>'
+      + '<div style="flex:1;min-width:0">'
+      + '<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><div style="height:9px;background:#64748b;border-radius:3px;width:' + (p / maxN * 100).toFixed(1) + '%;min-width:' + (p ? 3 : 0) + 'px"></div><span style="color:var(--txt3);font-weight:600;white-space:nowrap">' + py.slice(2) + '년 ' + p.toLocaleString() + '</span></div>'
+      + '<div style="display:flex;align-items:center;gap:6px"><div style="height:9px;background:#7dd3fc;border-radius:3px;width:' + (c / maxN * 100).toFixed(1) + '%;min-width:' + (c ? 3 : 0) + 'px"></div><span style="color:#7dd3fc;font-weight:700;white-space:nowrap">' + cy.slice(2) + '년 ' + (c ? c.toLocaleString() : '—') + '</span></div>'
+      + '</div><div style="width:48px;text-align:right">' + diff + '</div></div>';
+  });
+  chart.innerHTML = html;
+}
 // v17.20: YTD 최신 월 자동 감지 — 하드코딩 1~6월 제거
 function ytdMaxMonth(){
   var ms = (window.YTD && window.YTD.months_loaded) || [];
-  var mx = 6;
+  if (!ms.length) return 6;
+  var mx = 1;   // 연초(1~5월)에도 실제 수집된 달까지만 표시
   ms.forEach(function(m){ var n = parseInt(String(m).slice(4,6),10); if (n>mx) mx=n; });
   return mx;
 }
-function ytdMonthStr(n){ return '2026' + (n<10?'0':'') + n; }
+function ytdMonthStr(n){ return window.YTD_YEAR + (n<10?'0':'') + n; }
 function updateMonthRangeLabels(){
   var mx = ytdMaxMonth();
-  var rangeTxt = '1~' + mx + '월';
+  var rangeTxt = mx > 1 ? '1~' + mx + '월' : '1월';
   var el;
-  if ((el = document.getElementById('trend-title-months'))) el.textContent = '2026년 ' + rangeTxt;
+  if ((el = document.getElementById('trend-title-months'))) el.textContent = ytdYL() + ' ' + rangeTxt;
+  if ((el = document.getElementById('fr-ytd-title'))) el.textContent = ytdYL() + ' 누적 (1월~)';
+  if ((el = document.getElementById('fr-ytd-scope-year'))) el.textContent = ytdYL() + ' 인허가 매장';
+  if ((el = document.getElementById('trend-banner-title'))) el.textContent = ytdYL() + ' 창업 추이 분석';
+  if ((el = document.getElementById('map-banner-year'))) el.textContent = ytdYL();
+  if ((el = document.querySelector('#chip-map-mode .chip[data-v="ytd"]'))) el.textContent = '📅 ' + ytdYL() + ' 누적';
   if ((el = document.getElementById('trend-month-range'))) el.textContent = '(' + rangeTxt + ')';
   if ((el = document.getElementById('close-months-label'))) el.textContent = rangeTxt;
   var slider = document.getElementById('map-month-slider');
@@ -2604,11 +2791,34 @@ function updateMonthRangeLabels(){
   if (lbl && !(window._mapSelectedMonth||0)) lbl.textContent = rangeTxt + ' 전체';
 }
 async function loadYTDSummary(){
+  var year = window.YTD_YEAR;
   try {
-    var r = await fetchAppData('/data/ytd_2026_summary.json?_=' + Date.now(), { cache: 'no-store' });
-    var snapshot = await r.json();
-    if (!snapshot || !snapshot.by_brand || !Array.isArray(snapshot.months_loaded)) throw new Error('invalid_snapshot');
+    var snapshot = await fetchYtdYear(year);
+    if (window.YTD_YEAR !== year) return false;   // 받는 사이 연도를 바꿈
+    delete window.YTD_MISSING[year];
+    window.YTD_SNAP[year] = snapshot;
+    await ytdApplySnapshot(snapshot);
+    setTimeout(function(){ try { ytdLoadCompanion(); } catch(e){} }, 2500);
+    return true;
+  } catch(e) {
+    var authFail = e && (e.status === 401 || e.status === 403);
+    if (e && e.status === 404) window.YTD_MISSING[year] = true;
+    // 연초에 올해 자료가 아직 없거나 못 받으면 작년 자료로 대신 시작 (로그인 문제는 제외)
+    var list = ytdYearList();
+    if (!authFail && !window._ytdSwitching && list.length > 1 && year === list[list.length - 1]) {
+      window.YTD_YEAR = list[0];
+      try { renderYearToggle(); } catch(e2){}
+      return loadYTDSummary();
+    }
+    setAppDataState(ytdFile(year),e.status===401?'session-expired':e.status===403?'denied':'error'); if(typeof renderIntelligence==='function')renderIntelligence(); console.warn('[YTD] load fail:', e.message);
+    return false;
+  }
+}
+async function ytdApplySnapshot(snapshot){
+  try {
     window.YTD = snapshot;
+    window._frSoolSubCache = {};
+    try { renderYearToggle(); } catch(e){}
     await loadFranchiseMaster();  // 공정위 마스터 먼저
     try { if (typeof rebuildBrands === 'function') rebuildBrands(); } catch(e){}  // v17.21 접두어 매칭 반영
     buildSegmentAliases();
@@ -2636,14 +2846,16 @@ async function loadYTDSummary(){
     // 「프랜차이즈」 카드 제목도 갱신
     var cardTitleEl = document.querySelector('#pg-fr .card-title');
     if (cardTitleEl && cardTitleEl.textContent.indexOf('확장') >= 0) {
-      cardTitleEl.textContent = '확장 중인 브랜드 (올해 누적 · 2건 이상 출점)';
+      cardTitleEl.textContent = '확장 중인 브랜드 (' + ytdYL() + ' 누적 · 2건 이상 출점)';
     }
     // 선택된 브랜드 있으면 다시 표시 (YTD 데이터로 갱신)
     if (FR_SELECTED) try { selectBrand(encodeURIComponent(FR_SELECTED), true); } catch(e){}
     // 「프랜차이즈」 테이블 재렌더 (YTD 로드 후 BRANDS → YTD 데이터로 전환)
     try { renderFr(); } catch(e){}
+    try { if (document.getElementById('pg-trend').classList.contains('on')) renderTrendTab(); else renderYearCompare(); } catch(e){}
+    try { if (document.getElementById('pg-map').classList.contains('on')) { renderMapSidoStats(); if (window.MAP_KAKAO) renderMapMarkers(window.MAP_KAKAO); } } catch(e){}
     if (typeof renderIntelligence === 'function') renderIntelligence();
-  } catch(e) { setAppDataState('ytd_2026_summary.json',e.status===401?'session-expired':e.status===403?'denied':'error'); if(typeof renderIntelligence==='function')renderIntelligence(); console.warn('[YTD] load fail:', e.message); }
+  } catch(e) { console.warn('[YTD] apply fail:', e && e.message); }
 }
 
 // 브랜드 표기 변형 합치기 (예: '야화 혼술바' + '야화혼술바')
@@ -2863,7 +3075,7 @@ function selectBrand(encBrand, silent){
     });
     var maxN = 1;
     for (var i in monthData) { maxN = Math.max(maxN, monthData[i].open, monthData[i].closed); }
-    html += '<div><div style="font-size:12px;color:var(--txt2);font-weight:700;margin-bottom:12px;letter-spacing:-0.2px">월별 추이 (올해 누적: <span style="color:#34d399">출점 ' + ytd.total_open + '</span> · <span style="color:#f87171">폐점 ' + ytd.total_closed + '</span>)</div>';
+    html += '<div><div style="font-size:12px;color:var(--txt2);font-weight:700;margin-bottom:12px;letter-spacing:-0.2px">월별 추이 (' + ytdYL() + ' 누적: <span style="color:#34d399">출점 ' + ytd.total_open + '</span> · <span style="color:#f87171">폐점 ' + ytd.total_closed + '</span>)</div>';
     for (var i = 0; i < 6; i++) {
       var v = monthData[i] || { open: 0, closed: 0 };
       var openW = (v.open / maxN * 100).toFixed(0);
@@ -2943,7 +3155,7 @@ function selectBrand(encBrand, silent){
         + '<div style="flex:1;min-width:90px"><span style="color:var(--txt3)">전국 가맹점 </span><span style="color:#7dd3fc">' + fStat.f.toLocaleString() + '개</span></div>'
         + (avgSlsM ? '<div style="flex:1;min-width:90px"><span style="color:var(--txt3)">평균매출 </span><span style="color:#fbbf24">' + avgSlsM.toLocaleString() + '백만</span></div>' : '')
         + '</div>'
-        + '<div style="font-size:11px;color:var(--txt3);margin-top:6px">우리 잡은 올해 매장 <b style="color:var(--txt2)">' + ourCnt + '개</b> · 전국 대비 <b style="color:' + gapColor + '">' + (gap >= 0 ? '+' : '') + gap + '%</b></div>'
+        + '<div style="font-size:11px;color:var(--txt3);margin-top:6px">우리 잡은 ' + ytdYL() + ' 매장 <b style="color:var(--txt2)">' + ourCnt + '개</b> · 전국 대비 <b style="color:' + gapColor + '">' + (gap >= 0 ? '+' : '') + gap + '%</b></div>'
         + '</div>';
     }
     // 외부 트렌드 분석 링크 — 사장님 안: Google Trends + N 플레이스 전체만
@@ -2956,7 +3168,7 @@ function selectBrand(encBrand, silent){
     // ─── 매장 리스트 ───
     var allStores = insightStores;
     allStores.sort(function(a,b){ return (b.permitDate||'').localeCompare(a.permitDate||''); });
-    html += '<div style="font-size:11px;color:var(--txt3);font-weight:600;margin-bottom:8px">올해 매장 ' + allStores.length + '곳 · 최신순</div>';
+    html += '<div style="font-size:11px;color:var(--txt3);font-weight:600;margin-bottom:8px">' + ytdYL() + ' 매장 ' + allStores.length + '곳 · 최신순</div>';
     html += allStores.slice(0,60).map(function(s){
       var pd = s.permitDate||'';
       var pdFmt = pd.length === 8 ? pd.slice(0,4)+'.'+pd.slice(4,6)+'.'+pd.slice(6,8) : pd;
@@ -3600,7 +3812,7 @@ function openFrBrandModal(brand){
     if (bA !== aliasC && bc !== aliasC) continue;
     var v = window.YTD.by_brand[b];
     for (var m in v.monthly) {
-      if (m < '202601') continue;
+      if (m < ytdMonthStr(1)) continue;
       var arr = v.monthly[m].stores || [];
       for (var i = 0; i < arr.length; i++) {
         var s = arr[i];
@@ -3618,7 +3830,7 @@ function openFrBrandModal(brand){
   document.getElementById('fr-modal-title').textContent = '🏪 ' + canonical;
   var totalO = 0, totalC = 0;
   for (var m in byMonth) { totalO += byMonth[m].open; totalC += byMonth[m].closed; }
-  document.getElementById('fr-modal-sub').innerHTML = '올해 <span style="color:#34d399;font-weight:700">+' + totalO + '</span> 출점 · <span style="color:#f87171;font-weight:700">-' + totalC + '</span> 폐점';
+  document.getElementById('fr-modal-sub').innerHTML = ytdYL() + ' <span style="color:#34d399;font-weight:700">+' + totalO + '</span> 출점 · <span style="color:#f87171;font-weight:700">-' + totalC + '</span> 폐점';
   // 월별 mini 차트
   var _mmx = (typeof ytdMaxMonth === 'function') ? ytdMaxMonth() : 6;
   var months = []; for (var _i = 1; _i <= _mmx; _i++) months.push(ytdMonthStr(_i));
@@ -3735,7 +3947,7 @@ function renderTrendTab(){
   for (var b in window.YTD.by_brand) {
     var v = window.YTD.by_brand[b];
     for (var m in v.monthly) {
-      if (m < '202601') continue;
+      if (m < ytdMonthStr(1)) continue;
       var stores = v.monthly[m].stores || [];
       for (var i = 0; i < stores.length; i++) {
         var s = stores[i];
@@ -3772,6 +3984,7 @@ function renderTrendTab(){
   renderTrendTopGrowth(cat);
   renderTrendSidoDist(cat);
   try { renderTrendCloseAnalysis(); } catch(e){}
+  try { renderYearCompare(); } catch(e){}
 }
 // v17.5: 폐업 세부 분석
 function renderTrendCloseAnalysis(){
@@ -3787,7 +4000,7 @@ function renderTrendCloseAnalysis(){
     if (!brandStats[ac]) brandStats[ac] = { brand: alias, open: 0, closed: 0 };
     var v = window.YTD.by_brand[b];
     for (var m in v.monthly) {
-      if (m < '202601' || m > '202612') continue;
+      if (m < ytdMonthStr(1) || m > ytdMonthStr(12)) continue;
       var stores = v.monthly[m].stores || [];
       for (var i = 0; i < stores.length; i++) {
         var s = stores[i];
@@ -3817,7 +4030,7 @@ function renderTrendCloseAnalysis(){
     var splitHtml = (reg || pop || evt)
       ? '<br><span style="color:#34d399">✅ 정규 ' + reg.toLocaleString() + '</span> + <span style="color:#a78bfa">🏬 팝업 ' + pop.toLocaleString() + '</span> + <span style="color:#fbbf24">🎪 행사 ' + evt.toLocaleString() + '</span>'
       : '';
-    sumEl.innerHTML = '올해 누적 <b style="color:#f87171">' + totalClose.toLocaleString() + '</b>건 폐업 (월평균 ' + Math.round(totalClose/Math.max(1,(window.YTD.months_loaded||[]).length)).toLocaleString() + ')' + splitHtml;
+    sumEl.innerHTML = ytdYL() + ' 누적 <b style="color:#f87171">' + totalClose.toLocaleString() + '</b>건 폐업 (월평균 ' + Math.round(totalClose/Math.max(1,(window.YTD.months_loaded||[]).length)).toLocaleString() + ')' + splitHtml;
   }
   // 월별 폐업 stack
   var monthEl = document.getElementById('trend-close-month');
@@ -3906,7 +4119,7 @@ function renderTrendBrand(q){
       if (!hits[ac]) hits[ac] = { name: alias, monthly: {}, sample: null };
       var v = window.YTD.by_brand[b];
       for (var m in v.monthly) {
-        if (m < '202601') continue;
+        if (m < ytdMonthStr(1)) continue;
         if (!hits[ac].monthly[m]) hits[ac].monthly[m] = { open:0, closed:0 };
         var stores = v.monthly[m].stores || [];
         for (var i = 0; i < stores.length; i++) {
@@ -3979,7 +4192,7 @@ function renderTrendTopGrowth(cat){
     if (!grouped[aliasCompact]) grouped[aliasCompact] = { brand: alias, early: 0, late: 0 };
     var v = window.YTD.by_brand[b];
     for (var m in v.monthly) {
-      if (m < '202601' || m > '202606') continue;
+      if (m < ytdMonthStr(1) || m > ytdMonthStr(6)) continue;
       var stores = v.monthly[m].stores || [];
       var n = 0;
       for (var i = 0; i < stores.length; i++) {
@@ -4872,7 +5085,7 @@ function renderMonthlyTrend(){
   for (var b in window.YTD.by_brand) {
     var v = window.YTD.by_brand[b];
     for (var m in v.monthly) {
-      if (m < '202601' || m > '202612') continue;
+      if (m < ytdMonthStr(1) || m > ytdMonthStr(12)) continue;
       var stores = v.monthly[m].stores || [];
       for (var i = 0; i < stores.length; i++) {
         var s = stores[i];
@@ -4950,7 +5163,7 @@ function _renderMonthlyTrendOld(){
   for (var b in window.YTD.by_brand) {
     var v = window.YTD.by_brand[b];
     for (var m in v.monthly) {
-      if (m < '202601') continue;
+      if (m < ytdMonthStr(1)) continue;
       if (!byMonth[m]) byMonth[m] = { open: 0, closed: 0 };
       var stores = v.monthly[m].stores || [];
       for (var i = 0; i < stores.length; i++) {
