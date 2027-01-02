@@ -73,7 +73,7 @@ jobs:
         run: bash scripts/fetch-ytd-range.sh
       - name: Aggregate YTD
         if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/aggregate-ytd.py
+        run: python3 scripts/aggregate-ytd.py 2026
       - name: Commit (안전 retry - 다른 매트릭스 파일 보존)
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -99,7 +99,7 @@ jobs:
             cp /tmp/our_data.json "$DATA_FILE"
             [ -f /tmp/our_summary.json ] && cp /tmp/our_summary.json "$SUMMARY_FILE"
             # aggregate 재실행 (다른 매트릭스 데이터 포함)
-            python3 scripts/aggregate-ytd.py
+            python3 scripts/aggregate-ytd.py 2026
             git add data/ytd_2026/ data/ytd_2026_summary.json
             if git diff --cached --quiet; then
               echo "No changes after rebase"
