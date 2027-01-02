@@ -20,6 +20,7 @@ async function boot(role='staff',options={}){
  const requests=[],errors=[];const console=new VirtualConsole();console.on('jsdomError',e=>{if(!/Not implemented/.test(e.message))errors.push(e.message);});
  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://fixture.invalid/',runScripts:'dangerously',resources,virtualConsole:console,pretendToBeVisual:true,beforeParse(w){
   w.Chart=class {destroy(){} resize(){}};
+  w.SEWANG_YTD_YEARS=options.ytdYears||['2026'];
   for(const [key,value] of Object.entries(options.storage||{}))w.localStorage.setItem(key,JSON.stringify(value));
   w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
   w.fetch=async url=>{const u=new URL(url,'https://fixture.invalid');requests.push(u.pathname+u.search);if(options.failData&&u.pathname.startsWith('/data/'))return {ok:false,status:503};const data=u.pathname==='/api/auth/kakao'&&u.searchParams.get('action')==='me'?(role==='anonymous'?{authenticated:false}:{authenticated:true,user:{id:'fixture',role,nickname:'테스트'}}):fixtures[u.pathname]||{items:[],stores:[],brands:[],total:0};return {ok:true,status:200,json:async()=>data,headers:{get:()=>null}};};
@@ -102,5 +103,42 @@ test('real YTD snapshot renders brand rankings, category filtering and branch de
   const row=w.document.querySelector('#tbl-brand tr[onclick]');assert.ok(row);row.click();
   assert.ok(w.document.getElementById('fr-detail').textContent.length>100);
   assert.doesNotMatch(w.document.getElementById('tbl-brand').textContent,/신규업장 탭에서 조회/);
+ }finally{w.close();}
+});
+
+// 2027-01-02: 연도 전환 — 연도 버튼, 작년·올해 비교, 연도 걸친 인텔리전스 자료
+function yearFixture(year,counts){
+ const by={},months=Object.keys(counts).map(m=>year+m);
+ Object.entries(counts).forEach(([mm,n])=>{for(let i=0;i<n;i++){const id=year+mm+'-'+i;by['연도 주막 '+id]={total_open:1,total_closed:0,monthly:{[year+mm]:{open:1,closed:0,stores:[{id,name:'연도 주막 '+id,addr:'서울특별시 강동구 천호대로 1',type:'ilban',typeLabel:'일반음식점',upte:'기타',permitDate:year+mm+'05',closedDate:'',status:'영업',closed:false}]}}};}});
+ return {at:new Date().toISOString(),year,months_loaded:months,by_brand:by,by_month:Object.fromEntries(months.map(m=>[m,{open:1,closed:0}])),by_sido:{},by_upte:{}};
+}
+test('year buttons switch the cumulative year and the trend tab compares the same month across years',async()=>{
+ const {dom,errors}=await boot('staff',{ytdYears:['2026','2027'],fixtures:{'/data/ytd_2026_summary.json':yearFixture('2026',{'01':4,'12':2}),'/data/ytd_2027_summary.json':yearFixture('2027',{'01':3})}});
+ const w=dom.window,d=w.document;
+ try{
+  await w.setYtdYear('2026');await w.ytdLoadCompanion(true);
+  assert.equal(String(w.YTD.year),'2026');
+  assert.equal(d.querySelectorAll('.ytd-year-toggle [data-year]').length,6);
+  w.switchPage('trend');
+  const text=d.getElementById('yc-chart').textContent.replace(/\s+/g,' ');
+  assert.match(text,/1월.*26년 4.*27년 3.*-25%/);assert.match(text,/12월.*26년 2.*27년 —/);
+  assert.match(d.getElementById('yc-summary').textContent,/2027년 1월 창업 3건.*2026년 같은 달 4건.*-1건 \(-25%\)/);
+  assert.deepEqual([...w.ytdIntelView().months_loaded],['202601','202612','202701']);
+  await w.setYtdYear('2027');
+  assert.equal(String(w.YTD.year),'2027');assert.equal(w.ytdMonthStr(1),'202701');
+  assert.equal(d.getElementById('fr-ytd-title').textContent,'2027년 누적 (1월~)');
+  assert.equal(d.querySelector('.ytd-year-toggle .chip.on').dataset.year,'2027');
+  assert.deepEqual(errors,[]);
+ }finally{w.close();}
+});
+test('a year without data yet keeps the previous year on screen',async()=>{
+ const {dom}=await boot('staff',{ytdYears:['2026','2027'],fixtures:{'/data/ytd_2026_summary.json':yearFixture('2026',{'11':2,'12':2})}});
+ const w=dom.window,d=w.document;
+ try{
+  await w.setYtdYear('2026');await w.ytdLoadCompanion(true);
+  await w.setYtdYear('2027');
+  assert.equal(w.YTD_YEAR,'2026');assert.equal(String(w.YTD.year),'2026');
+  w.switchPage('trend');
+  assert.match(d.getElementById('yc-summary').textContent,/2027년 인허가 자료가 아직 없습니다/);
  }finally{w.close();}
 });
