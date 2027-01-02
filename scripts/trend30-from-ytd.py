@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""trend30_all.json을 YTD 월별 파일(data/ytd_2026/*.json)에서 재구성.
+"""trend30_all.json을 YTD 월별 파일(data/ytd_YYYY/*.json, 연도 걸침 포함)에서 재구성.
 2026-11-20: 행안부 API가 느려져 nightly-trend30의 별도 fetch가 25분 타임아웃으로 8일째 실패(11/12~).
 YTD 수집(같은 API, 같은 30일 창, status=all)이 성공할 때마다 이 스크립트로 trend30을 갱신해
 '신규 매장' 탭이 별도 fetch 없이도 최신을 유지하도록 한다. 기존 nightly-fetch.sh 출력 포맷과 동일.
@@ -10,7 +10,7 @@ TO = os.environ.get('TO_DATE') or datetime.datetime.now(datetime.timezone(dateti
 OUT = os.environ.get('TREND_PATH', 'data/trend30_all.json')
 REGIONS = 'seoul gyeonggi busan daegu incheon gwangju daejeon ulsan sejong gangwon chungbuk chungnam jeonbuk jeonnam gyeongbuk gyeongnam jeju'.split()
 items = {}
-for path in sorted(glob.glob('data/ytd_2026/*.json')):
+for path in sorted(glob.glob('data/ytd_20[0-9][0-9]/[0-9][0-9][0-9][0-9][0-9][0-9].json')):
     month = os.path.basename(path)[:6]
     if month < FROM[:6] or month > TO[:6]:
         continue
@@ -38,7 +38,7 @@ byDay = {}
 for it in stores:
     byDay[it['permitDate']] = byDay.get(it['permitDate'], 0) + 1
 out = {'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'stores': stores, 'byDay': byDay, 'count': len(stores), 'failures': [],
-       'coverage': {'complete': True, 'regions': REGIONS, 'from': FROM, 'toExclusive': TO, 'source': 'ytd_2026'}}
+       'coverage': {'complete': True, 'regions': REGIONS, 'from': FROM, 'toExclusive': TO, 'source': 'ytd'}}
 tmp = OUT + '.tmp'
 with open(tmp, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, separators=(',', ':'))

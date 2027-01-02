@@ -48,6 +48,9 @@ jobs:
           TO_DATE: ${{ steps.dates.outputs.to }}
         run: bash scripts/fetch-ytd-range.sh
       - name: Aggregate YTD
+        env:   # 2027-01-02: 수집 범위가 걸친 연도별로 집계 (data/ytd_YYYY_summary.json)
+          FROM_DATE: ${{ steps.dates.outputs.from }}
+          TO_DATE: ${{ steps.dates.outputs.to }}
         run: python3 scripts/aggregate-ytd.py
       # 2026-11-20: 행안부 API 지연으로 nightly-trend30 별도 fetch가 타임아웃 → YTD 월별 파일로 trend30 재구성 (신규 매장 탭 최신 유지)
       - name: Rebuild trend30 from YTD
@@ -60,7 +63,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/ytd_2026/*.json data/ytd_2026_summary.json data/trend30_all.json 2>/dev/null || true
+          git add data/ytd_20[0-9][0-9]/*.json data/ytd_20[0-9][0-9]_summary.json data/trend30_all.json 2>/dev/null || true
           if git diff --cached --quiet; then echo 'No changes to commit'; exit 0; fi
           git diff --cached --stat | tail -5
           FILES=$(git diff --cached --name-only | xargs -n1 basename | tr '\n' ' ')

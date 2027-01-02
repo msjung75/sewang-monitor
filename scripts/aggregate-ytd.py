@@ -1,10 +1,32 @@
 #!/usr/bin/env python3
 """YTD 집계 v2 — 신규/폐업 통합, brand별 월별 분리 카운트
-출력 data/ytd_2026_summary.json:
+출력 data/ytd_{연도}_summary.json (연도별 분리, 2027-01-02):
+- 대상 연도: 인자(예: aggregate-ytd.py 2026 2027) > YTD_YEARS 환경변수 > FROM_DATE~TO_DATE가 걸친 연도 > 올해(KST)
+- 해당 연도 월별 파일이 없으면 아무것도 쓰지 않고 넘어간다.
 - by_month: {yyyymm: {open, closed, by_sido, by_upte}}
 - by_brand: {brand: {total_open, total_closed, monthly: {yyyymm: {open, closed, stores: [최신 5건]}}}}
 """
-import json, glob, os, re, datetime
+import json, glob, os, re, datetime, sys, subprocess
+
+def _target_years():
+    ys = [a for a in sys.argv[1:] if re.match(r'^20\d{2}$', a)]
+    if not ys:
+        ys = re.findall(r'20\d{2}', os.environ.get('YTD_YEARS', ''))
+    if not ys:
+        f, t = os.environ.get('FROM_DATE', ''), os.environ.get('TO_DATE', '')
+        if re.match(r'^\d{8}$', f) and re.match(r'^\d{8}$', t) and f[:4] <= t[:4]:
+            ys = [str(y) for y in range(int(f[:4]), int(t[:4]) + 1)]
+    if not ys:
+        ys = [(datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime('%Y')]
+    return sorted(set(ys))
+
+_years = _target_years()
+if len(_years) > 1:
+    for _y in _years:
+        subprocess.run([sys.executable, os.path.abspath(__file__), _y], check=True)
+    sys.exit(0)
+YEAR = _years[0]
+SUMMARY_PATH = f'data/ytd_{YEAR}_summary.json'
 from collections import defaultdict, Counter
 
 EXCLUDE_KEYWORDS = [
@@ -124,15 +146,18 @@ def sido_short(addr):
 # 모든 월별 raw 로드
 months = {}
 all_stores = []
-for f in sorted(glob.glob('data/ytd_2026/*.json')):
+for f in sorted(glob.glob(f'data/ytd_{YEAR}/*.json')):
     name = os.path.basename(f).replace('.json','')
-    if not re.match(r'^\d{6}$', name): continue
+    if not re.match(r'^\d{6}$', name) or name[:4] != YEAR: continue
     try:
         d = json.load(open(f))
         stores = d.get('stores', [])
         months[name] = stores
         all_stores.extend(stores)
     except Exception: pass
+if not months:
+    print(f'[{YEAR}] 월별 파일 없음 — {SUMMARY_PATH} 건너뜀'); sys.exit(0)
+print(f'[{YEAR}] months: {sorted(months)}')
 
 # v17.14: EXCLUDE 룰은 「신규 매장 분석」에만 적용
 # 폐업 분석은 모든 매장 포함 (백화점·팝업 한시적 운영도 위기 신호 → 포함)
@@ -157,7 +182,7 @@ def operating_days(s):
 
 summary = {
     'at': datetime.datetime.utcnow().isoformat() + 'Z',
-    'year': '2026',
+    'year': YEAR,
     'total_raw': len(all_stores),
     'total_filtered': len(filtered),
     'total_closed_all': len(all_closed),  # v17.14
@@ -362,10 +387,10 @@ summary['nstat'] = {
 
 # 저장
 os.makedirs('data', exist_ok=True)
-with open('data/ytd_2026_summary.json', 'w', encoding='utf-8') as f:
+with open(SUMMARY_PATH, 'w', encoding='utf-8') as f:
     json.dump(summary, f, ensure_ascii=False, separators=(',',':'))
 
-size = os.path.getsize('data/ytd_2026_summary.json')
+size = os.path.getsize(SUMMARY_PATH)
 print(f'summary saved: {size/1024:.1f}KB')
 print(f'months: {summary["months_loaded"]}')
 print(f'total filtered (신규): {summary["total_filtered"]}')

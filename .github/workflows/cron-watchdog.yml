@@ -33,7 +33,7 @@ jobs:
           AGE_H=$(python3 - <<'PYEOF'
           import glob, json, datetime
           latest = None
-          for p in glob.glob('data/ytd_2026/[0-9][0-9][0-9][0-9][0-9][0-9].json'):
+          for p in glob.glob('data/ytd_20[0-9][0-9]/[0-9][0-9][0-9][0-9][0-9][0-9].json'):
               try:
                   at = json.load(open(p, encoding='utf-8')).get('at', '')
                   t = datetime.datetime.fromisoformat(at.replace('Z', '+00:00'))

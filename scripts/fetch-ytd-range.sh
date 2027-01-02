@@ -8,7 +8,7 @@ TO_DATE="${TO_DATE:-$(TZ=Asia/Seoul date +%Y%m%d)}"
 REGIONS=(seoul gyeonggi busan daegu incheon gwangju daejeon ulsan sejong gangwon chungbuk chungnam jeonbuk jeonnam gyeongbuk gyeongnam jeju)
 
 echo "YTD fetch (영업+폐업 통합): $FROM_DATE -> $TO_DATE"
-mkdir -p data/tmp data/ytd_2026
+mkdir -p data/tmp
 rm -f data/tmp/*.json
 
 source "$(dirname "${BASH_SOURCE[0]}")/collect-regions.sh"
@@ -33,8 +33,14 @@ for iid, it in new_items.items():
         month = pd[:6]
         by_month[month][iid] = it
 
+# 2027-01-02: 연도 전환 — 인허가 연도별 폴더(data/ytd_YYYY/)에 저장. 이전에는 ytd_2026 고정이라
+# 2027년 1월 자료가 2026년 폴더·집계에 섞일 수 있었다.
+import re
 for month, items_dict in by_month.items():
-    path = f'data/ytd_2026/{month}.json'
+    if not re.match(r'^20\d{2}(0[1-9]|1[0-2])$', month):
+        print(f'  skip invalid month {month!r} ({len(items_dict)}건)'); continue
+    os.makedirs(f'data/ytd_{month[:4]}', exist_ok=True)
+    path = f'data/ytd_{month[:4]}/{month}.json'
     existing = {}
     if os.path.exists(path):
         try:
